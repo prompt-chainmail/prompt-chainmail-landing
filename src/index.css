@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f7f4f1;
+  --foreground: #12100e;
+  --card: #ffffffcc;
+  --primary: #ff7036;
+  --primary-foreground: #fff7f2;
+  --muted: #efe8e2;
+  --muted-foreground: #6b625c;
+  --border: #e4d9d1;
+  --input: #e4d9d1;
+  --ring: #ff7036;
+  --accent: #f09c6b;
+  --chainmail: #2f6f8f;
+  --radius: 0.9rem;
+}
+
+.dark {
+  --background: #12100e;
+  --foreground: #f7f4f1;
+  --card: #1a1714cc;
+  --primary: #ff7036;
+  --primary-foreground: #1a0f0a;
+  --muted: #1c1815;
+  --muted-foreground: #b6aaa2;
+  --border: #2a2420;
+  --input: #2a2420;
+  --ring: #ff7036;
+  --accent: #f09c6b;
+  --chainmail: #7eb6cc;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-chainmail: var(--chainmail);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss03" 1, "kern" 1;
+  letter-spacing: -0.011em;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.glass {
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  border: 1px solid color-mix(in oklab, #fff 35%, var(--primary) 20%);
+  box-shadow: 0 0 0 1px color-mix(in oklab, #fff 20%, transparent) inset;
+  backdrop-filter: blur(16px);
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(600px 280px at 20% 10%, #ff703655, transparent 60%),
+    radial-gradient(500px 240px at 80% 0%, #f09c6b44, transparent 55%),
+    radial-gradient(400px 200px at 50% 40%, #b6247218, transparent 50%);
+}
+
+.rivet-chain a {
+  animation: rise 800ms ease both;
+}
+
+.rivet-chain a:nth-child(2) { animation-delay: 80ms; }
+.rivet-chain a:nth-child(3) { animation-delay: 160ms; }
+.rivet-chain a:nth-child(4) { animation-delay: 240ms; }
+.rivet-chain a:nth-child(5) { animation-delay: 320ms; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.terminal {
+  background: #0a0908;
+  border: 1px solid color-mix(in oklab, #ff7036 55%, #000);
+  box-shadow: 0 0 40px #ff703622;
+  color: #ff7036;
+  text-shadow: 0 0 12px #ff703688;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.terminal pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rivet-chain a,
+  body {
+    animation: none;
+    transition: none;
+  }
+}
+
+.prose :where(p, ul, ol) {
+  margin: 0.8em 0;
+  color: var(--muted-foreground);
+}
+
+.prose :where(code) {
+  color: var(--primary);
+}
+
+.code-output {
+  margin: 0;
+  white-space: pre;
+  color: var(--muted-foreground);
+}
+
+.code-output .tok-kw {
+  color: var(--primary);
+}
+
+.code-output .tok-type {
+  color: var(--chainmail);
+}
+
+.code-output .tok-num {
+  color: var(--accent);
+}
+
+.code-output .tok-punct {
+  color: color-mix(in oklab, var(--muted-foreground) 55%, var(--primary));
+}

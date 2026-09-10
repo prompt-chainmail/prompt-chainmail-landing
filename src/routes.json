@@ -1,0 +1,43 @@
+{
+  "basename": "/",
+  "routes": [
+    {
+      "id": "root",
+      "path": "/",
+      "page": "root_layout",
+      "children": [
+        { "id": "home", "index": true, "page": "home" },
+        {
+          "id": "docs",
+          "path": "docs",
+          "page": "docs_layout",
+          "nav": "Docs",
+          "children": [
+            { "id": "docs_index", "index": true, "page": "docs_index" },
+            { "id": "docs_rivet", "path": ":rivet_id", "page": "docs_rivet" }
+          ]
+        },
+        {
+          "id": "playground",
+          "path": "playground",
+          "page": "playground_layout",
+          "nav": "Playground",
+          "children": [
+            { "id": "playground_index", "index": true, "page": "playground_index" }
+          ]
+        },
+        {
+          "id": "blog",
+          "path": "blog",
+          "page": "blog_layout",
+          "nav": "Blog",
+          "children": [
+            { "id": "blog_index", "index": true, "page": "blog_index" },
+            { "id": "blog_post", "path": ":slug", "page": "blog_post" }
+          ]
+        },
+        { "id": "not_found", "path": "*", "page": "not_found" }
+      ]
+    }
+  ]
+}

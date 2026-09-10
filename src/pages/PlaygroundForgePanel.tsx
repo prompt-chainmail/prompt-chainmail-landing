@@ -1,0 +1,435 @@
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { GripVertical } from "lucide-react";
+import { CopyToClipboard } from "@/components/CopyToClipboard";
+import { RivetTooltip } from "@/components/RivetTooltip";
+import { SyntaxCode } from "@/components/SyntaxCode";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Switch } from "@/components/ui/switch";
+import type { RivetEntry } from "@/docs/catalog.types";
+import {
+  filterGate,
+  forgeSource,
+  FORGE_LANGS,
+  nameTsFor,
+  paramNamesFor,
+  type ForgeLang,
+  type ForgeLink,
+} from "@/playground/forge-stack";
+import {
+  gatePillClass,
+  isTrustGate,
+  rivetPillClass,
+} from "@/components/rivet-pills";
+import { cn } from "@/lib/utils";
+
+function parseNumber(raw: string): number | undefined {
+  if (raw.trim() === "") {
+    return undefined;
+  }
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : undefined;
+}
+
+function ParamField({
+  name,
+  value,
+  onChange,
+  label,
+}: {
+  name: string;
+  value: number | undefined;
+  onChange: (next: number | undefined) => void;
+  label: string;
+}) {
+  const stepped = name.includes("threshold");
+  return (
+    <label className="inline-flex items-center gap-1 text-primary/80">
+      <span className="sr-only">{label}</span>
+      <input
+        type="number"
+        inputMode="decimal"
+        aria-label={label}
+        step={stepped ? 0.05 : 1}
+        min={stepped ? 0 : 1}
+        max={stepped ? 1 : undefined}
+        className="h-5 w-14 rounded-md border border-primary/30 bg-background/70 px-1 text-center font-mono text-[11px] leading-none text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        value={value ?? ""}
+        placeholder={name === "max_threshold" ? "max" : undefined}
+        onClick={(event) => event.stopPropagation()}
+        onChange={(event) => onChange(parseNumber(event.target.value))}
+      />
+    </label>
+  );
+}
+
+function ForgeRow({
+  link,
+  rivets,
+  index,
+  total,
+  onMove,
+  onRemove,
+  onParam,
+}: {
+  link: ForgeLink;
+  rivets: RivetEntry[];
+  index: number;
+  total: number;
+  onMove: (delta: -1 | 1) => void;
+  onRemove: () => void;
+  onParam: (name: string, value: number | undefined) => void;
+}) {
+  const name_ts = nameTsFor(link.rivet_id, rivets);
+  const names = paramNamesFor(link.rivet_id);
+  const summary =
+    rivets.find((rivet) => rivet.id === link.rivet_id)?.summary ?? "";
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: link.key });
+  const style: CSSProperties = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+  return (
+    <li
+      ref={setNodeRef}
+      style={style}
+      className={cn(
+        "flex h-8 items-center gap-1 font-mono text-xs",
+        isDragging && "z-10 opacity-70",
+      )}
+    >
+      <button
+        type="button"
+        className="inline-flex h-8 w-6 cursor-grab items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground active:cursor-grabbing"
+        aria-label={`Drag ${name_ts}`}
+        {...attributes}
+        {...listeners}
+      >
+        <GripVertical className="h-3.5 w-3.5" aria-hidden />
+      </button>
+      <RivetTooltip description={summary}>
+        <span
+          className={cn(
+            isTrustGate(link.rivet_id) ? gatePillClass : rivetPillClass,
+            "h-8 py-0",
+            !isTrustGate(link.rivet_id) && "hover:bg-primary/10",
+          )}
+        >
+          <span>{name_ts}</span>
+          {names.length > 0 && <span>(</span>}
+          {names.map((name, i) => (
+            <span key={name} className="inline-flex items-center">
+              {i > 0 && <span className="mr-1 text-primary/60">,</span>}
+              <ParamField
+                name={name}
+                value={link.params[name]}
+                label={`${name_ts} ${name}`}
+                onChange={(value) => onParam(name, value)}
+              />
+            </span>
+          ))}
+          {names.length > 0 && <span>)</span>}
+        </span>
+      </RivetTooltip>
+      <span className="flex items-center gap-0.5">
+        <button
+          type="button"
+          className="rounded-md px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
+          aria-label={`Move ${name_ts} up`}
+          disabled={index === 0}
+          onClick={() => onMove(-1)}
+        >
+          ↑
+        </button>
+        <button
+          type="button"
+          className="rounded-md px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
+          aria-label={`Move ${name_ts} down`}
+          disabled={index === total - 1}
+          onClick={() => onMove(1)}
+        >
+          ↓
+        </button>
+        <button
+          type="button"
+          className="rounded-md px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+          aria-label={`Remove ${name_ts}`}
+          onClick={onRemove}
+        >
+          ×
+        </button>
+      </span>
+    </li>
+  );
+}
+
+function ForgeList({
+  stack,
+  rivets,
+  onMove,
+  onRemove,
+  onParam,
+  onReorder,
+}: {
+  stack: ForgeLink[];
+  rivets: RivetEntry[];
+  onMove: (key: string, delta: -1 | 1) => void;
+  onRemove: (key: string) => void;
+  onParam: (key: string, name: string, value: number | undefined) => void;
+  onReorder: (fromKey: string, toKey: string) => void;
+}) {
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  const onDragEnd = (event: DragEndEvent) => {
+    const overId = event.over?.id;
+    if (!overId || event.active.id === overId) {
+      return;
+    }
+    onReorder(String(event.active.id), String(overId));
+  };
+
+  return (
+    <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+      <SortableContext
+        items={stack.map((link) => link.key)}
+        strategy={verticalListSortingStrategy}
+      >
+        <ol className="flex flex-col items-start gap-2">
+          {stack.map((link, index) => (
+            <ForgeRow
+              key={link.key}
+              link={link}
+              rivets={rivets}
+              index={index}
+              total={stack.length}
+              onMove={(delta) => onMove(link.key, delta)}
+              onRemove={() => onRemove(link.key)}
+              onParam={(name, value) => onParam(link.key, name, value)}
+            />
+          ))}
+        </ol>
+      </SortableContext>
+    </DndContext>
+  );
+}
+
+function Step({
+  n,
+  title,
+  children,
+}: {
+  n: number;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="border-b border-border/70 px-5 py-5 last:border-b-0">
+      <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-primary">
+        {n}. {title}
+      </h3>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
+
+export function PlaygroundForgePanel({
+  open,
+  available,
+  rivets,
+  stack,
+  showCode,
+  onClose,
+  onAdd,
+  onMove,
+  onRemove,
+  onParam,
+  onReorder,
+  onGate,
+  onShowCode,
+}: {
+  open: boolean;
+  available: RivetEntry[];
+  rivets: RivetEntry[];
+  stack: ForgeLink[];
+  showCode: boolean;
+  onClose: () => void;
+  onAdd: (rivet_id: string) => void;
+  onMove: (key: string, delta: -1 | 1) => void;
+  onRemove: (key: string) => void;
+  onParam: (key: string, name: string, value: number | undefined) => void;
+  onReorder: (fromKey: string, toKey: string) => void;
+  onGate: (value: number) => void;
+  onShowCode: (next: boolean) => void;
+}) {
+  const [lang, setLang] = useState<ForgeLang>("ts");
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!open) {
+    return null;
+  }
+
+  const gate = filterGate(stack) ?? 0.6;
+  const code = forgeSource(stack, rivets, lang);
+
+  return (
+    <div className="fixed inset-0 z-50">
+      <button
+        type="button"
+        className="absolute inset-0 bg-black/50"
+        aria-label="Close forge"
+        onClick={onClose}
+      />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="forge-panel-title"
+        className="absolute inset-y-0 right-0 flex w-[min(100%,44rem)] flex-col border-l border-border bg-background shadow-2xl"
+      >
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <h2
+            id="forge-panel-title"
+            className="text-xs font-medium uppercase tracking-[0.16em] text-primary"
+          >
+            forge
+          </h2>
+          <button
+            type="button"
+            className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+            onClick={onClose}
+          >
+            Close
+          </button>
+        </div>
+        <ScrollArea className="min-h-0 flex-1">
+          <Step n={1} title="Add rivets">
+            <div className="flex flex-wrap gap-2">
+              {available.map((rivet) => (
+                <RivetTooltip key={rivet.id} description={rivet.summary}>
+                  <button
+                    type="button"
+                    className={isTrustGate(rivet.id) ? gatePillClass : rivetPillClass}
+                    aria-label={`Add ${rivet.name_ts}`}
+                    onClick={() => onAdd(rivet.id)}
+                  >
+                    {rivet.name_ts}
+                    {isTrustGate(rivet.id) && (
+                      <span className="rounded-full bg-primary-foreground/20 px-1.5 text-[9px] uppercase tracking-[0.12em]">
+                        gate
+                      </span>
+                    )}
+                  </button>
+                </RivetTooltip>
+              ))}
+            </div>
+          </Step>
+          <Step n={2} title="Order and knobs">
+            {stack.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Pick a preset or add a rivet.
+              </p>
+            ) : (
+              <ForgeList
+                stack={stack}
+                rivets={rivets}
+                onMove={onMove}
+                onRemove={onRemove}
+                onParam={onParam}
+                onReorder={onReorder}
+              />
+            )}
+          </Step>
+          <Step n={3} title="Gate and code">
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              confidenceFilter
+              <ParamField
+                name="min_threshold"
+                value={gate}
+                label="gate min_threshold"
+                onChange={(value) => {
+                  if (value === undefined) {
+                    return;
+                  }
+                  onGate(value);
+                }}
+              />
+            </label>
+            <label className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
+              Code output
+              <Switch
+                checked={showCode}
+                onCheckedChange={onShowCode}
+                aria-label="Show code output"
+              />
+            </label>
+            {showCode && (
+              <>
+                <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Code language">
+                  {FORGE_LANGS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={lang === item.id}
+                      className={cn(
+                        "rounded-full border px-2.5 py-1 text-[11px]",
+                        lang === item.id
+                          ? "border-primary bg-primary/15 text-primary"
+                          : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                      )}
+                      onClick={() => setLang(item.id)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+                <CopyToClipboard
+                  className="mt-3"
+                  text={code}
+                  label="Copy code output"
+                >
+                  <SyntaxCode code={code} />
+                </CopyToClipboard>
+              </>
+            )}
+          </Step>
+        </ScrollArea>
+      </aside>
+    </div>
+  );
+}
