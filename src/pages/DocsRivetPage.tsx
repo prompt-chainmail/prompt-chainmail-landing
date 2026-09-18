@@ -1,15 +1,18 @@
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { BlockedFlag } from "@/components/BlockedFlag";
 import { ModelMetaLine } from "@/components/ModelMetaLine";
-import { PlaygroundTerminal } from "@/components/PlaygroundTerminal";
+import { PlaygroundTerminal, terminalOutput } from "@/components/PlaygroundTerminal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { COMPOSER_TEXTAREA_CLASS, Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { fetchCatalog } from "@/docs/fetch-catalog";
 import { href } from "@/router/paths";
 import { usePlaygroundEvaluator } from "@/playground/PlaygroundEvaluatorProvider";
+import { CLASSIFIER_RIVET_IDS } from "@/playground/evaluator-state";
 import type { ProtectResult } from "@/playground/protect-result";
 import { isBlocked } from "@/playground/protect-result";
 
@@ -64,6 +67,10 @@ export default function DocsRivetPage() {
     return <div className="px-4 py-20 text-muted-foreground">Loading catalog…</div>;
   }
 
+  const classifierBacked = CLASSIFIER_RIVET_IDS.has(rivet.id);
+  const blocked = isBlocked(kind === "error" ? null : result);
+  const showRivetStatus = classifierBacked || blocked !== null;
+
   const onRun = async () => {
     if (!parsedParams.ok) {
       return;
@@ -84,21 +91,27 @@ export default function DocsRivetPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12">
-      <Link to={href("docs")} className="text-sm text-muted-foreground hover:text-foreground">
+      <Link
+        to={href("docs")}
+        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
         All rivets
       </Link>
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
         <h1 className="font-mono text-3xl font-semibold tracking-tight">{rivet.id}</h1>
-        <Badge>{rivet.group}</Badge>
         {rivet.id === "confidence_filter" && <Badge>gate</Badge>}
-        <Badge>{rivet.name_ts}</Badge>
-        <Badge>{rivet.name_rs}</Badge>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span className="text-xs font-medium text-muted-foreground">Flags</span>
+        {rivet.flags.length === 0 ? (
+          <span className="text-xs text-muted-foreground">—</span>
+        ) : (
+          rivet.flags.map((flag) => <Badge key={flag}>{flag}</Badge>)
+        )}
       </div>
       <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">{rivet.summary}</p>
       <p className="mt-3 font-mono text-xs leading-5 text-muted-foreground">
-        flags: {rivet.flags.join(", ") || "—"}
-      </p>
-      <p className="mt-1 font-mono text-xs leading-5 text-muted-foreground">
         blocks: {rivet.blocks ? "yes" : "no"}
       </p>
       {rivet.live && !rivet.blocks && rivet.id !== "confidence_filter" && (
@@ -126,11 +139,16 @@ export default function DocsRivetPage() {
         </p>
       )}
 
-      <div className="mt-10 grid gap-5">
-        <label className="text-sm font-medium">
-          Input
+      <div className="mt-10 rounded-2xl border border-border bg-card/80 shadow-sm backdrop-blur-md sm:rounded-3xl">
+        <div className="flex items-center p-3 sm:p-4">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            Input
+          </span>
+        </div>
+        <div className="border-t border-border p-3 sm:p-4">
           <Textarea
-            className="mt-2"
+            aria-label="Input"
+            className={COMPOSER_TEXTAREA_CLASS}
             value={input}
             onChange={(event) => {
               setInput(event.target.value);
@@ -144,11 +162,16 @@ export default function DocsRivetPage() {
               }
             }}
           />
-        </label>
-        <label className="text-sm font-medium">
-          Params JSON
+        </div>
+        <div className="flex items-center border-t border-border p-3 sm:p-4">
+          <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            Params JSON
+          </span>
+        </div>
+        <div className="border-t border-border p-3 sm:p-4">
           <Textarea
-            className="mt-2 min-h-24 font-sans"
+            aria-label="Params JSON"
+            className={cn(COMPOSER_TEXTAREA_CLASS, "min-h-24 sm:min-h-[120px]")}
             value={paramText}
             onChange={(event) => {
               setParamText(event.target.value);
@@ -158,31 +181,53 @@ export default function DocsRivetPage() {
             }}
           />
           {!parsedParams.ok && (
-            <span className="text-xs text-[#B62472]">Invalid JSON</span>
+            <p className="px-1 pt-2 text-xs text-[#B62472] sm:px-2">Invalid JSON</p>
           )}
-        </label>
-        {rivet.live ? (
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              disabled={evaluator.runDisabled(rivet, parsedParams.ok)}
-              onClick={() => void onRun()}
-            >
-              {evaluator.runLabel}
-            </Button>
-            {evaluator.status === "error" && (
-              <Button variant="outline" onClick={evaluator.retry}>
-                Retry
-              </Button>
-            )}
-            <BlockedFlag blocked={isBlocked(kind === "error" ? null : result)} />
-            <ModelMetaLine model={catalog.data?.model} />
-          </div>
-        ) : (
-          <>
-            <BlockedFlag blocked={null} />
-            <ModelMetaLine model={catalog.data?.model} />
-          </>
-        )}
+          {rivet.live ? (
+            <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:items-center sm:gap-2">
+              {classifierBacked && (
+                <ModelMetaLine model={catalog.data?.model} layout="pill" />
+              )}
+              <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+                {showRivetStatus && (
+                  <BlockedFlag
+                    blocked={blocked}
+                    output={terminalOutput({
+                      kind,
+                      json: result?.json,
+                      error: result?.error,
+                    })}
+                    className="h-11 shrink-0 py-0 sm:h-9"
+                  />
+                )}
+                {evaluator.status === "error" && (
+                  <Button
+                    variant="outline"
+                    className="h-11 shrink-0 sm:h-9"
+                    onClick={evaluator.retry}
+                  >
+                    Retry
+                  </Button>
+                )}
+                <Button
+                  disabled={evaluator.runDisabled(rivet, parsedParams.ok)}
+                  className="h-11 flex-1 shrink-0 sm:h-9 sm:flex-none"
+                  onClick={() => void onRun()}
+                >
+                  {evaluator.runLabel}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            classifierBacked && (
+              <div className="pt-3">
+                <ModelMetaLine model={catalog.data?.model} layout="pill" />
+              </div>
+            )
+          )}
+        </div>
+      </div>
+      <div className="mt-5">
         <PlaygroundTerminal
           status={evaluator.status}
           kind={rivet.live ? kind : "offline"}

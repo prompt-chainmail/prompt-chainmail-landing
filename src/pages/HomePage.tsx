@@ -4,7 +4,7 @@ import { RivetTooltip } from "@/components/RivetTooltip";
 import { Button } from "@/components/ui/button";
 import { gatePillClass, isTrustGate, rivetPillClass } from "@/components/rivet-pills";
 import { fetchCatalog } from "@/docs/fetch-catalog";
-import { href } from "@/router/paths";
+import { playgroundHref } from "@/router/paths";
 
 const CHAIN = [
   "sanitize",
@@ -36,7 +36,7 @@ export default function HomePage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to={href("playground")}>Open the playground</Link>
+            <Link to={playgroundHref()}>Open the playground</Link>
           </Button>
         </div>
         <pre className="mt-8 max-w-xl overflow-x-auto rounded-xl border border-border bg-card/60 p-4 text-sm">
@@ -54,7 +54,7 @@ export default function HomePage() {
                 )}
                 <RivetTooltip description={summary}>
                   <Link
-                    to={href("playground")}
+                    to={playgroundHref()}
                     className={isTrustGate(name) ? gatePillClass : rivetPillClass}
                   >
                     {name}
@@ -68,7 +68,7 @@ export default function HomePage() {
               </span>
             );
           })}
-          <Link to={href("playground")} className={rivetPillClass}>
+          <Link to={playgroundHref()} className={rivetPillClass}>
             more
           </Link>
         </div>

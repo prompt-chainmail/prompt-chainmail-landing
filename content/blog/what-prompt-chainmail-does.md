@@ -4,7 +4,7 @@ description: Rivets are composable security plugins. You forge them into a chain
 date: 2026-09-07
 slug: what-prompt-chainmail-does
 author: prompt-chainmail
-draft: false
+draft: true
 ---
 
 Prompt Chainmail is security middleware for AI prompts. You forge **rivets**—small plugins—into a chain, then call `protect()` on untrusted text.

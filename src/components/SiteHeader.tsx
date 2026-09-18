@@ -12,20 +12,20 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <Link to={href("home")} className="font-semibold tracking-tight">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:gap-4">
+        <Link to={href("home")} className="shrink-0 font-semibold tracking-tight">
           Prompt Chainmail
         </Link>
-        <nav className="flex items-center gap-3 text-sm">
+        <nav className="flex min-w-0 items-center gap-3 overflow-x-auto text-sm">
           {items.map((item) => (
-            <Link key={item.id} to={item.to} className="text-muted-foreground hover:text-foreground">
+            <Link key={item.id} to={item.to} className="shrink-0 text-muted-foreground hover:text-foreground">
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex flex-wrap items-center gap-2 text-xs">
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2 text-xs">
           {GITHUB_REPOS.map((repo) => (
-            <Button key={repo.id} variant="outline" size="sm" asChild>
+            <Button key={repo.id} variant="outline" size="sm" asChild className="hidden sm:inline-flex">
               <a href={repo.href} target="_blank" rel="noreferrer">
                 {repo.label}
               </a>

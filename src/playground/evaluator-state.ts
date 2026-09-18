@@ -10,8 +10,10 @@ export function runDisabled(opts: {
   status: EvaluatorStatus;
   paramsValid: boolean;
   protectPending: boolean;
+  hasInput?: boolean;
 }): boolean {
   return (
+    opts.hasInput === false ||
     !opts.live ||
     opts.status !== "ready" ||
     !opts.paramsValid ||

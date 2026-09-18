@@ -108,9 +108,59 @@ body {
   white-space: pre-wrap;
 }
 
+@keyframes status-dot-in {
+  0% { transform: scale(0.45); opacity: 0.35; }
+  58% { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes status-label-in {
+  0% { transform: translateY(5px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes status-dot-wait {
+  0%, 100% { transform: scale(0.86); opacity: 0.35; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes status-share-in {
+  0% { transform: translateY(-6px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.status-pill {
+  transition:
+    background-color 420ms cubic-bezier(0.455, 0.03, 0.515, 0.955),
+    border-color 420ms cubic-bezier(0.455, 0.03, 0.515, 0.955),
+    color 420ms cubic-bezier(0.455, 0.03, 0.515, 0.955),
+    box-shadow 420ms cubic-bezier(0.455, 0.03, 0.515, 0.955),
+    transform 280ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+
+.status-pill-dot {
+  animation: status-dot-in 480ms cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+
+.status-pill:disabled .status-pill-dot {
+  animation: status-dot-wait 1.6s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+.status-pill-label {
+  animation: status-label-in 420ms cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+
+.status-share {
+  animation: status-share-in 420ms cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rivet-chain a,
-  body {
+  body,
+  .status-pill,
+  .status-pill-dot,
+  .status-pill-label,
+  .status-share {
     animation: none;
     transition: none;
   }

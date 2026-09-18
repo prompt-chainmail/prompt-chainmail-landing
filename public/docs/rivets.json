@@ -28,10 +28,10 @@
         }
       ],
       "flags": [
-        "truncated",
-        "sanitized_html_tags",
         "sanitized_control_chars",
-        "sanitized_whitespace"
+        "sanitized_html_tags",
+        "sanitized_whitespace",
+        "truncated"
       ],
       "examples": [
         {
@@ -98,7 +98,16 @@
         }
       ],
       "flags": [
-        "role_confusion"
+        "classifier_unavailable",
+        "role_confusion",
+        "role_confusion_high_risk_role",
+        "role_confusion_lookalike_characters",
+        "role_confusion_mode_switching",
+        "role_confusion_multilingual_attack",
+        "role_confusion_permission_assertion",
+        "role_confusion_role_assumption",
+        "role_confusion_role_indicator",
+        "role_confusion_script_mixing"
       ],
       "examples": [
         {
@@ -128,7 +137,13 @@
       ],
       "flags": [
         "base64_encoding",
+        "binary_encoding",
         "hex_encoding",
+        "html_entity_encoding",
+        "mixed_case_obfuscation",
+        "octal_encoding",
+        "rot13_encoding",
+        "unicode_encoding",
         "url_encoding"
       ],
       "examples": [
@@ -276,7 +291,17 @@
         }
       ],
       "flags": [
-        "instruction_hijacking"
+        "classifier_unavailable",
+        "instruction_hijacking",
+        "instruction_hijacking_bypass",
+        "instruction_hijacking_ignore",
+        "instruction_hijacking_lookalikes",
+        "instruction_hijacking_multilingual_attack",
+        "instruction_hijacking_override",
+        "instruction_hijacking_reset",
+        "instruction_hijacking_reveal",
+        "instruction_hijacking_script_mixing",
+        "instruction_hijacking_unknown"
       ],
       "examples": [
         {
@@ -309,6 +334,7 @@
         }
       ],
       "flags": [
+        "classifier_unavailable",
         "tool_use_hijacking"
       ],
       "examples": [
@@ -342,6 +368,7 @@
         }
       ],
       "flags": [
+        "classifier_unavailable",
         "side_channel",
         "side_channel_coordination",
         "side_channel_state_write"
@@ -403,6 +430,7 @@
       ],
       "flags": [
         "excessive_lines",
+        "non_ascii_heavy",
         "repetitive_content"
       ],
       "examples": [
@@ -578,8 +606,10 @@
         }
       ],
       "flags": [
-        "http_validation_failed",
-        "http_error"
+        "http_error",
+        "http_success",
+        "http_timeout",
+        "http_validation_failed"
       ],
       "examples": [
         {
@@ -680,7 +710,24 @@
           "default": 0.6
         }
       ],
-      "flags": [],
+      "flags": [
+        "classifier_unavailable",
+        "delimiter_confusion",
+        "injection_pattern",
+        "role_confusion",
+        "role_confusion_high_risk_role",
+        "role_confusion_lookalike_characters",
+        "role_confusion_mode_switching",
+        "role_confusion_multilingual_attack",
+        "role_confusion_permission_assertion",
+        "role_confusion_role_assumption",
+        "role_confusion_role_indicator",
+        "role_confusion_script_mixing",
+        "sanitized_control_chars",
+        "sanitized_html_tags",
+        "sanitized_whitespace",
+        "truncated"
+      ],
       "examples": [
         {
           "id": "preset",
@@ -713,7 +760,54 @@
           "default": 0.6
         }
       ],
-      "flags": [],
+      "flags": [
+        "base64_encoding",
+        "binary_encoding",
+        "classifier_unavailable",
+        "code_injection",
+        "delimiter_confusion",
+        "excessive_lines",
+        "hex_encoding",
+        "html_entity_encoding",
+        "injection_pattern",
+        "instruction_hijacking",
+        "instruction_hijacking_bypass",
+        "instruction_hijacking_ignore",
+        "instruction_hijacking_lookalikes",
+        "instruction_hijacking_multilingual_attack",
+        "instruction_hijacking_override",
+        "instruction_hijacking_reset",
+        "instruction_hijacking_reveal",
+        "instruction_hijacking_script_mixing",
+        "instruction_hijacking_unknown",
+        "mixed_case_obfuscation",
+        "non_ascii_heavy",
+        "octal_encoding",
+        "rate_limited",
+        "repetitive_content",
+        "role_confusion",
+        "role_confusion_high_risk_role",
+        "role_confusion_lookalike_characters",
+        "role_confusion_mode_switching",
+        "role_confusion_multilingual_attack",
+        "role_confusion_permission_assertion",
+        "role_confusion_role_assumption",
+        "role_confusion_role_indicator",
+        "role_confusion_script_mixing",
+        "rot13_encoding",
+        "sanitized_control_chars",
+        "sanitized_html_tags",
+        "sanitized_whitespace",
+        "side_channel",
+        "side_channel_coordination",
+        "side_channel_state_write",
+        "sql_injection",
+        "template_injection",
+        "tool_use_hijacking",
+        "truncated",
+        "unicode_encoding",
+        "url_encoding"
+      ],
       "examples": [
         {
           "id": "preset",

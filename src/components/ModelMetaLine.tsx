@@ -29,7 +29,7 @@ export function ModelMetaLine({
 
   if (layout === "pill") {
     return (
-      <p className="inline-flex min-h-9 flex-col justify-center rounded-full border border-border bg-muted/50 px-3 py-1 text-[10px] leading-[12px] text-muted-foreground">
+      <p className="inline-flex max-w-full min-h-9 flex-col justify-center rounded-full border border-border bg-muted/50 px-3 py-1 text-[10px] leading-[12px] text-muted-foreground">
         <span>Model classifier version {version}</span>
         {hash}
       </p>

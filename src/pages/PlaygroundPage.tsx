@@ -1,13 +1,21 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { PlaygroundTerminal } from "@/components/PlaygroundTerminal";
+import { PlaygroundTerminal, terminalOutput } from "@/components/PlaygroundTerminal";
 import { fetchCatalog } from "@/docs/fetch-catalog";
+import { type ChainmailPresetId } from "@/playground/chainmail-presets";
 import {
-  parseChainmailPreset,
-  type ChainmailPresetId,
-} from "@/playground/chainmail-presets";
-import { readSharedInput, writeSharedInput } from "@/playground/share-input";
+  fetchAttackExamples,
+  pickAttackExample,
+} from "@/playground/attack-examples";
+import {
+  readSharedInput,
+  shareResultsHref,
+  stacksMatch,
+  stackFromSearch,
+  writeSharedForge,
+  writeSharedInput,
+} from "@/playground/share-input";
 import {
   filterGate,
   appendLink,
@@ -21,6 +29,7 @@ import {
   reorderLinks,
   type ForgeLink,
 } from "@/playground/forge-stack";
+import { CLASSIFIER_RIVET_IDS } from "@/playground/evaluator-state";
 import { usePlaygroundEvaluator } from "@/playground/PlaygroundEvaluatorProvider";
 import type { ProtectResult } from "@/playground/protect-result";
 import { isBlocked } from "@/playground/protect-result";
@@ -32,16 +41,17 @@ export default function PlaygroundPage() {
     queryKey: ["catalog"],
     queryFn: fetchCatalog,
   });
+  const examples = useQuery({
+    queryKey: ["attack-examples"],
+    queryFn: fetchAttackExamples,
+  });
   const evaluator = usePlaygroundEvaluator();
   const [searchParams, setSearchParams] = useSearchParams();
   const rivets = catalog.data?.rivets ?? [];
   const available = sortForgeableRivets(rivets.filter(isForgeableRivet));
   const selectedPreset = parseSelectedPreset(searchParams.get("chainmail"));
 
-  const [stack, setStack] = useState<ForgeLink[]>(() => {
-    const seeded = searchParams.get("chainmail");
-    return seeded ? stackFromPreset(parseChainmailPreset(seeded)) : [];
-  });
+  const [stack, setStack] = useState<ForgeLink[]>(() => stackFromSearch(searchParams));
   const [input, setInput] = useState(() => readSharedInput(searchParams) ?? "");
   const [kind, setKind] = useState<"idle" | "live" | "stale" | "error" | "cached">(
     "idle",
@@ -54,6 +64,11 @@ export default function PlaygroundPage() {
     setInput(readSharedInput(searchParams) ?? "");
   }, [searchParams]);
 
+  useEffect(() => {
+    const next = stackFromSearch(searchParams);
+    setStack((current) => (stacksMatch(current, next) ? current : next));
+  }, [searchParams]);
+
   const markStale = () => {
     if (kind === "live" || kind === "cached") {
       setKind("stale");
@@ -64,10 +79,17 @@ export default function PlaygroundPage() {
     setStack(next);
     setKind("idle");
     setResult(null);
+    setSearchParams((prev) => writeSharedForge(prev, next), { replace: true });
+  };
+
+  const applyStack = (next: ForgeLink[]) => {
+    setStack(next);
+    setSearchParams((prev) => writeSharedForge(prev, next), { replace: true });
+    markStale();
   };
 
   const onRun = async () => {
-    if (stack.length === 0) {
+    if (stack.length === 0 || input.trim() === "") {
       return;
     }
     try {
@@ -93,9 +115,9 @@ export default function PlaygroundPage() {
       : `${stack.length} rivet${stack.length === 1 ? "" : "s"}`;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="font-mono text-3xl font-semibold tracking-tight">Playground</h1>
-      <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
+      <h1 className="font-mono text-2xl font-semibold tracking-tight sm:text-3xl">Playground</h1>
+      <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted-foreground sm:mt-4">
         Configure your own security
       </p>
 
@@ -104,24 +126,32 @@ export default function PlaygroundPage() {
         input={input}
         forgeStatus={forgeStatus}
         protectLabel={evaluator.protectLabel}
-        protectDisabled={evaluator.runChainDisabled(stack.length > 0)}
+        protectDisabled={evaluator.runChainDisabled(
+          stack.length > 0,
+          input.trim() !== "",
+        )}
         showRetry={evaluator.status === "error"}
         blocked={isBlocked(kind === "error" ? null : result)}
-        model={catalog.data?.model}
+        output={terminalOutput({
+          kind: kind === "error" ? "error" : kind,
+          json: result?.json,
+          error: result?.error,
+        })}
+        shareUrl={shareResultsHref(
+          searchParams,
+          typeof window === "undefined"
+            ? "/playground"
+            : `${window.location.origin}${window.location.pathname}`,
+        )}
+        model={
+          stack.some((link) => CLASSIFIER_RIVET_IDS.has(link.rivet_id))
+            ? catalog.data?.model
+            : undefined
+        }
         onSelectPreset={(id) => {
-          setSearchParams((prev) => {
-            const next = new URLSearchParams(prev);
-            next.set("chainmail", id);
-            return next;
-          });
           replaceStack(stackFromPreset(id));
         }}
         onClear={() => {
-          setSearchParams((prev) => {
-            const next = new URLSearchParams(prev);
-            next.delete("chainmail");
-            return next;
-          });
           replaceStack([]);
         }}
         onInput={(value) => {
@@ -134,6 +164,18 @@ export default function PlaygroundPage() {
         onProtect={() => void onRun()}
         onRetry={evaluator.retry}
         onOpenForge={() => setForgeOpen(true)}
+        randomizeDisabled={!examples.data?.length}
+        onRandomize={() => {
+          const next = pickAttackExample(examples.data ?? [], input);
+          if (!next) {
+            return;
+          }
+          setInput(next);
+          setSearchParams((prev) => writeSharedInput(prev, next), {
+            replace: true,
+          });
+          markStale();
+        }}
       />
 
       <div className="mt-6">
@@ -153,48 +195,33 @@ export default function PlaygroundPage() {
         showCode={showCode}
         onClose={() => setForgeOpen(false)}
         onAdd={(rivet_id) => {
-          setSearchParams((prev) => {
-            const next = new URLSearchParams(prev);
-            next.delete("chainmail");
-            return next;
-          });
-          setStack((current) => appendLink(current, makeLink(rivet_id)));
-          markStale();
+          applyStack(appendLink(stack, makeLink(rivet_id)));
         }}
         onMove={(key, delta) => {
-          setStack((current) => moveLink(current, key, delta));
-          markStale();
+          applyStack(moveLink(stack, key, delta));
         }}
         onReorder={(fromKey, toKey) => {
-          setStack((current) => reorderLinks(current, fromKey, toKey));
-          markStale();
+          applyStack(reorderLinks(stack, fromKey, toKey));
         }}
         onRemove={(key) => {
-          setSearchParams((prev) => {
-            const next = new URLSearchParams(prev);
-            next.delete("chainmail");
-            return next;
-          });
-          setStack((current) => current.filter((item) => item.key !== key));
-          markStale();
+          applyStack(stack.filter((item) => item.key !== key));
         }}
         onParam={(key, name, value) => {
-          setStack((current) => setLinkParam(current, key, name, value));
-          markStale();
+          applyStack(setLinkParam(stack, key, name, value));
         }}
         onGate={(value) => {
-          setStack((current) => {
-            if (filterGate(current) === undefined) {
-              return appendLink(
-                current,
-                makeLink("confidence_filter", { min_threshold: value }),
-              );
-            }
-            return setFilterGate(current, value);
-          });
-          markStale();
+          if (filterGate(stack) === undefined) {
+            applyStack(
+              appendLink(stack, makeLink("confidence_filter", { min_threshold: value })),
+            );
+            return;
+          }
+          applyStack(setFilterGate(stack, value));
         }}
         onShowCode={setShowCode}
+        onClear={() => {
+          replaceStack([]);
+        }}
       />
     </div>
   );

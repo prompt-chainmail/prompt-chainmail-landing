@@ -30,7 +30,6 @@
           "id": "blog",
           "path": "blog",
           "page": "blog_layout",
-          "nav": "Blog",
           "children": [
             { "id": "blog_index", "index": true, "page": "blog_index" },
             { "id": "blog_post", "path": ":slug", "page": "blog_post" }

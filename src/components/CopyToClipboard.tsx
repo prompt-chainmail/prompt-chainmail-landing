@@ -3,6 +3,49 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copyToClipboard } from "@/lib/copy-to-clipboard";
 import { cn } from "@/lib/utils";
 
+export function CopyButton({
+  text,
+  label = "Copy",
+  className,
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const reset = useRef<number>(0);
+
+  useEffect(() => {
+    return () => window.clearTimeout(reset.current);
+  }, []);
+
+  return (
+    <button
+      type="button"
+      disabled={text === ""}
+      className={cn(
+        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30",
+        className,
+      )}
+      aria-label={copied ? "Copied" : label}
+      onClick={async () => {
+        if (!(await copyToClipboard(text))) {
+          return;
+        }
+        setCopied(true);
+        window.clearTimeout(reset.current);
+        reset.current = window.setTimeout(() => setCopied(false), 1500);
+      }}
+    >
+      {copied ? (
+        <Check className="h-3.5 w-3.5" aria-hidden />
+      ) : (
+        <Copy className="h-3.5 w-3.5" aria-hidden />
+      )}
+    </button>
+  );
+}
+
 export function CopyToClipboard({
   text,
   label = "Copy",
@@ -14,35 +57,14 @@ export function CopyToClipboard({
   className?: string;
   children: ReactNode;
 }) {
-  const [copied, setCopied] = useState(false);
-  const reset = useRef<number>(0);
-
-  useEffect(() => {
-    return () => window.clearTimeout(reset.current);
-  }, []);
-
   return (
     <div className={cn("relative", className)}>
       {children}
-      <button
-        type="button"
-        className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
-        aria-label={copied ? "Copied" : label}
-        onClick={async () => {
-          if (!(await copyToClipboard(text))) {
-            return;
-          }
-          setCopied(true);
-          window.clearTimeout(reset.current);
-          reset.current = window.setTimeout(() => setCopied(false), 1500);
-        }}
-      >
-        {copied ? (
-          <Check className="h-3.5 w-3.5" aria-hidden />
-        ) : (
-          <Copy className="h-3.5 w-3.5" aria-hidden />
-        )}
-      </button>
+      <CopyButton
+        text={text}
+        label={label}
+        className="absolute right-2 top-2"
+      />
     </div>
   );
 }

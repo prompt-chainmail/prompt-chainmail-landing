@@ -48,13 +48,21 @@ export function href(
   return params ? generatePath(pattern, params) : pattern;
 }
 
+export function playgroundHref(): string {
+  return `${href("playground")}?chainmail=basic`;
+}
+
 export function navItems(): { id: string; label: string; to: string }[] {
   const items: { id: string; label: string; to: string }[] = [];
 
   const walk = (nodes: RouteNode[]) => {
     for (const node of nodes) {
       if (node.nav) {
-        items.push({ id: node.id, label: node.nav, to: href(node.id) });
+        items.push({
+          id: node.id,
+          label: node.nav,
+          to: node.id === "playground" ? playgroundHref() : href(node.id),
+        });
       }
       if (node.children) {
         walk(node.children);

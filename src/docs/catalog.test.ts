@@ -21,6 +21,45 @@ describe("generated catalog", () => {
     expect(ids).toContain("chainmails_advanced");
   });
 
+  it("derives flags from SecurityFlags usage in the TypeScript implementations", () => {
+    const byId = Object.fromEntries(catalog.rivets.map((rivet) => [rivet.id, rivet]));
+    expect(byId.role_confusion.flags).toEqual(
+      expect.arrayContaining([
+        "classifier_unavailable",
+        "role_confusion",
+        "role_confusion_high_risk_role",
+        "role_confusion_lookalike_characters",
+        "role_confusion_mode_switching",
+        "role_confusion_multilingual_attack",
+        "role_confusion_permission_assertion",
+        "role_confusion_role_assumption",
+        "role_confusion_role_indicator",
+        "role_confusion_script_mixing",
+      ]),
+    );
+    expect(byId.encoding_detection.flags).toEqual(
+      expect.arrayContaining([
+        "base64_encoding",
+        "binary_encoding",
+        "hex_encoding",
+        "html_entity_encoding",
+        "mixed_case_obfuscation",
+        "octal_encoding",
+        "rot13_encoding",
+        "unicode_encoding",
+        "url_encoding",
+      ]),
+    );
+    expect(byId.structure_analysis.flags).toEqual(
+      expect.arrayContaining([
+        "excessive_lines",
+        "non_ascii_heavy",
+        "repetitive_content",
+      ]),
+    );
+    expect(byId.condition.flags).toContain("custom_condition");
+  });
+
   it("derives blocks from the pinned TypeScript implementations", () => {
     const byId = Object.fromEntries(catalog.rivets.map((rivet) => [rivet.id, rivet]));
     for (const rivet of catalog.rivets) {

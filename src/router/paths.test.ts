@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { href, pageIds, routes } from "./paths";
+import { href, navItems, pageIds, playgroundHref, routes } from "./paths";
 import { PAGE_LOADERS } from "./pages";
 import { protectLabel, runDisabled, runLabel } from "../playground/evaluator-state";
 import { filterRivets } from "../docs/search";
@@ -18,6 +18,14 @@ describe("routes.json", () => {
     );
     expect(href("home")).toBe("/");
     expect(href("playground")).toBe("/playground");
+    expect(playgroundHref()).toBe("/playground?chainmail=basic");
+  });
+
+  it("hides Blog from the header while the post is unpublished", () => {
+    expect(navItems().map((item) => item.label)).toEqual(["Docs", "Playground"]);
+    expect(navItems().find((item) => item.id === "playground")?.to).toBe(
+      "/playground?chainmail=basic",
+    );
   });
 
   it("has a lazy module for every page id", () => {
@@ -53,6 +61,15 @@ describe("evaluator run button", () => {
         protectPending: false,
       }),
     ).toBe(false);
+    expect(
+      runDisabled({
+        live: true,
+        status: "ready",
+        paramsValid: true,
+        protectPending: false,
+        hasInput: false,
+      }),
+    ).toBe(true);
   });
 
   it("disables while a protect fetch is in flight", () => {

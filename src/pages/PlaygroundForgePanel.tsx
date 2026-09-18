@@ -33,8 +33,10 @@ import {
 } from "@/playground/forge-stack";
 import {
   gatePillClass,
+  gatePillIdleClass,
   isTrustGate,
   rivetPillClass,
+  rivetPillSelectedClass,
 } from "@/components/rivet-pills";
 import { cn } from "@/lib/utils";
 
@@ -238,6 +240,9 @@ function ForgeList({
   );
 }
 
+const toolbarItemClass =
+  "inline-flex h-7 select-none items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground";
+
 function Step({
   n,
   title,
@@ -271,6 +276,7 @@ export function PlaygroundForgePanel({
   onReorder,
   onGate,
   onShowCode,
+  onClear,
 }: {
   open: boolean;
   available: RivetEntry[];
@@ -285,6 +291,7 @@ export function PlaygroundForgePanel({
   onReorder: (fromKey: string, toKey: string) => void;
   onGate: (value: number) => void;
   onShowCode: (next: boolean) => void;
+  onClear: () => void;
 }) {
   const [lang, setLang] = useState<ForgeLang>("ts");
   useEffect(() => {
@@ -321,41 +328,94 @@ export function PlaygroundForgePanel({
         aria-labelledby="forge-panel-title"
         className="absolute inset-y-0 right-0 flex w-[min(100%,44rem)] flex-col border-l border-border bg-background shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2
-            id="forge-panel-title"
-            className="text-xs font-medium uppercase tracking-[0.16em] text-primary"
-          >
-            forge
-          </h2>
-          <button
-            type="button"
-            className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
-            onClick={onClose}
-          >
-            Close
-          </button>
+        <div className="border-b border-border">
+          <div className="flex items-center justify-between px-5 py-3">
+            <h2
+              id="forge-panel-title"
+              className="text-xs font-medium uppercase tracking-[0.16em] text-primary"
+            >
+              forge
+            </h2>
+            <button
+              type="button"
+              className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+              onClick={onClose}
+            >
+              Close
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-5 pb-3">
+            <label className={toolbarItemClass}>
+              gate
+              <ParamField
+                name="min_threshold"
+                value={gate}
+                label="gate min_threshold"
+                onChange={(value) => {
+                  if (value === undefined) {
+                    return;
+                  }
+                  onGate(value);
+                }}
+              />
+            </label>
+            <label className={toolbarItemClass}>
+              code
+              <Switch
+                checked={showCode}
+                onCheckedChange={onShowCode}
+                aria-label="Show code output"
+              />
+            </label>
+            <button
+              type="button"
+              className={cn(
+                toolbarItemClass,
+                "ml-auto rounded-md px-1.5 font-medium normal-case tracking-normal hover:bg-muted hover:text-foreground disabled:opacity-30",
+              )}
+              disabled={stack.length === 0}
+              onClick={onClear}
+            >
+              Remove all rivets
+            </button>
+          </div>
         </div>
         <ScrollArea className="min-h-0 flex-1">
           <Step n={1} title="Add rivets">
             <div className="flex flex-wrap gap-2">
-              {available.map((rivet) => (
+              {available.map((rivet) => {
+                const selected = stack.some((link) => link.rivet_id === rivet.id);
+                const gate = isTrustGate(rivet.id);
+                return (
                 <RivetTooltip key={rivet.id} description={rivet.summary}>
                   <button
                     type="button"
-                    className={isTrustGate(rivet.id) ? gatePillClass : rivetPillClass}
+                    className={cn(
+                      gate ? gatePillClass : rivetPillClass,
+                      selected && !gate && rivetPillSelectedClass,
+                      !selected && gate && gatePillIdleClass,
+                    )}
                     aria-label={`Add ${rivet.name_ts}`}
+                    aria-pressed={selected}
                     onClick={() => onAdd(rivet.id)}
                   >
                     {rivet.name_ts}
-                    {isTrustGate(rivet.id) && (
-                      <span className="rounded-full bg-primary-foreground/20 px-1.5 text-[9px] uppercase tracking-[0.12em]">
+                    {gate && (
+                      <span
+                        className={cn(
+                          "rounded-full px-1.5 text-[9px] uppercase tracking-[0.12em]",
+                          selected
+                            ? "bg-primary-foreground/20"
+                            : "bg-primary/20",
+                        )}
+                      >
                         gate
                       </span>
                     )}
                   </button>
                 </RivetTooltip>
-              ))}
+                );
+              })}
             </div>
           </Step>
           <Step n={2} title="Order and knobs">
@@ -374,60 +434,36 @@ export function PlaygroundForgePanel({
               />
             )}
           </Step>
-          <Step n={3} title="Gate and code">
-            <label className="flex items-center gap-2 text-sm text-muted-foreground">
-              confidenceFilter
-              <ParamField
-                name="min_threshold"
-                value={gate}
-                label="gate min_threshold"
-                onChange={(value) => {
-                  if (value === undefined) {
-                    return;
-                  }
-                  onGate(value);
-                }}
-              />
-            </label>
-            <label className="mt-4 inline-flex items-center gap-2 text-sm text-muted-foreground">
-              Code output
-              <Switch
-                checked={showCode}
-                onCheckedChange={onShowCode}
-                aria-label="Show code output"
-              />
-            </label>
-            {showCode && (
-              <>
-                <div className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Code language">
-                  {FORGE_LANGS.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={lang === item.id}
-                      className={cn(
-                        "rounded-full border px-2.5 py-1 text-[11px]",
-                        lang === item.id
-                          ? "border-primary bg-primary/15 text-primary"
-                          : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
-                      )}
-                      onClick={() => setLang(item.id)}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-                <CopyToClipboard
-                  className="mt-3"
-                  text={code}
-                  label="Copy code output"
-                >
-                  <SyntaxCode code={code} />
-                </CopyToClipboard>
-              </>
-            )}
-          </Step>
+          {showCode && (
+            <section className="px-5 py-5">
+              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Code language">
+                {FORGE_LANGS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={lang === item.id}
+                    className={cn(
+                      "rounded-full border px-2.5 py-1 text-[11px]",
+                      lang === item.id
+                        ? "border-primary bg-primary/15 text-primary"
+                        : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                    )}
+                    onClick={() => setLang(item.id)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <CopyToClipboard
+                className="mt-3"
+                text={code}
+                label="Copy code output"
+              >
+                <SyntaxCode code={code} />
+              </CopyToClipboard>
+            </section>
+          )}
         </ScrollArea>
       </aside>
     </div>

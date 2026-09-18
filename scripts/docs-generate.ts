@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -110,22 +110,69 @@ function dtsFor(nameTs: string): string {
   return join(dtsRoot, "rivets", folder, `${folder}.d.ts`);
 }
 
+function rivetImplDir(nameTs: string): string {
+  const folder = camelToSnake(nameTs).replaceAll("_", "-");
+  return join(pkgDir, "src/rivets", folder);
+}
+
 function rivetImplPath(nameTs: string): string {
   const folder = camelToSnake(nameTs).replaceAll("_", "-");
-  return join(pkgDir, "src/rivets", folder, `${folder}.ts`);
+  return join(rivetImplDir(nameTs), `${folder}.ts`);
 }
 
-function rivetWritesBlocked(nameTs: string): boolean {
-  const text = ts.sys.readFile(rivetImplPath(nameTs)) ?? "";
-  return /context\.blocked\s*=\s*true/.test(text);
+function loadSecurityFlagMap(): Record<string, string> {
+  const text =
+    ts.sys.readFile(join(pkgDir, "src/rivets/rivets.types.ts")) ?? "";
+  const map: Record<string, string> = {};
+  for (const match of text.matchAll(/([A-Z][A-Z0-9_]*)\s*=\s*"([^"]+)"/g)) {
+    map[match[1]] = match[2];
+  }
+  return map;
 }
 
-function presetWritesBlocked(nameTs: string): boolean {
+const securityFlagMap = loadSecurityFlagMap();
+
+function flagsFromImpl(nameTs: string): string[] {
+  const dir = rivetImplDir(nameTs);
+  if (!existsSync(dir)) {
+    return [];
+  }
+  const found = new Set<string>();
+  for (const file of readdirSync(dir)) {
+    if (
+      !file.endsWith(".ts") ||
+      file.endsWith(".test.ts") ||
+      file.endsWith(".bench.ts")
+    ) {
+      continue;
+    }
+    const text = ts.sys.readFile(join(dir, file)) ?? "";
+    for (const match of text.matchAll(/SecurityFlags\.([A-Z][A-Z0-9_]*)/g)) {
+      const value = securityFlagMap[match[1]];
+      if (value) {
+        found.add(value);
+      }
+    }
+  }
+  return [...found].sort();
+}
+
+function mergeFlags(...lists: (readonly string[] | undefined)[]): string[] {
+  const found = new Set<string>();
+  for (const list of lists) {
+    for (const flag of list ?? []) {
+      found.add(flag);
+    }
+  }
+  return [...found].sort();
+}
+
+function forgedRivetNames(nameTs: string): string[] {
   const text =
     ts.sys.readFile(join(pkgDir, "src/chainmails/chainmails.ts")) ?? "";
   const start = text.indexOf(`${nameTs}(`);
   if (start < 0) {
-    return false;
+    return [];
   }
   const others = ["basic", "advanced", "development", "strict"].filter(
     (name) => name !== nameTs,
@@ -137,9 +184,18 @@ function presetWritesBlocked(nameTs: string): boolean {
       end = next;
     }
   }
-  const body = text.slice(start, end);
-  const forged = [...body.matchAll(/Rivets\.(\w+)/g)].map((match) => match[1]);
-  return forged.some((name) => rivetWritesBlocked(name));
+  return [...text.slice(start, end).matchAll(/Rivets\.(\w+)/g)].map(
+    (match) => match[1],
+  );
+}
+
+function rivetWritesBlocked(nameTs: string): boolean {
+  const text = ts.sys.readFile(rivetImplPath(nameTs)) ?? "";
+  return /context\.blocked\s*=\s*true/.test(text);
+}
+
+function presetWritesBlocked(nameTs: string): boolean {
+  return forgedRivetNames(nameTs).some((name) => rivetWritesBlocked(name));
 }
 
 function buildRivet(nameTs: string, kind: "rivet" | "preset"): RivetEntry {
@@ -190,7 +246,10 @@ function buildRivet(nameTs: string, kind: "rivet" | "preset"): RivetEntry {
     live: row.live !== false,
     blocks: kind === "preset" ? presetWritesBlocked(nameTs) : rivetWritesBlocked(nameTs),
     params,
-    flags: row.flags ?? [],
+    flags:
+      kind === "preset"
+        ? mergeFlags(...forgedRivetNames(nameTs).map((name) => flagsFromImpl(name)))
+        : mergeFlags(flagsFromImpl(nameTs), row.flags),
     examples: row.examples,
   };
 }

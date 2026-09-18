@@ -24,7 +24,7 @@ type EvaluatorValue = {
   retry: () => void;
   needsClassifier: (id: string) => boolean;
   runDisabled: (rivet: RivetEntry, paramsValid: boolean) => boolean;
-  runChainDisabled: (forged: boolean) => boolean;
+  runChainDisabled: (forged: boolean, hasInput?: boolean) => boolean;
   runLabel: string;
   protectLabel: string;
   protectPending: boolean;
@@ -145,12 +145,13 @@ export function PlaygroundEvaluatorProvider({
         }),
       runLabel: runLabel(status, protectPending),
       protectLabel: protectLabel(status, protectPending),
-      runChainDisabled: (forged) =>
+      runChainDisabled: (forged, hasInput = true) =>
         runDisabled({
           live: forged,
           status,
           paramsValid: true,
           protectPending,
+          hasInput,
         }),
       protectPending,
       run: async (rivet, input, params) => {
