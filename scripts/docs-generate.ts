@@ -20,7 +20,9 @@ const pkg = JSON.parse(await readFile(join(pkgDir, "package.json"), "utf8")) as 
   version: string;
 };
 
-const dtsRoot = join(pkgDir, "_dist/src");
+const dtsRoot = existsSync(join(pkgDir, "_dist/src"))
+  ? join(pkgDir, "_dist/src")
+  : join(pkgDir, "dist");
 const overlay = overlayJson as Record<string, RivetOverlay>;
 const PRESET_KEYS = ["basic", "advanced"] as const;
 

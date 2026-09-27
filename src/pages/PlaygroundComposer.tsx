@@ -26,7 +26,7 @@ export function PlaygroundComposer({
   protectDisabled,
   showRetry,
   blocked,
-  output,
+  confidence,
   model,
   shareUrl,
   onSelectPreset,
@@ -45,7 +45,7 @@ export function PlaygroundComposer({
   protectDisabled: boolean;
   showRetry: boolean;
   blocked: boolean | null;
-  output?: string;
+  confidence?: number;
   shareUrl?: string;
   model?: ModelMeta;
   onSelectPreset: (id: ChainmailPresetId) => void;
@@ -152,7 +152,7 @@ export function PlaygroundComposer({
             <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
               <BlockedFlag
                 blocked={blocked}
-                output={output}
+                confidence={confidence}
                 className={cn(barPillClass, "py-0")}
               />
               {showRetry && (

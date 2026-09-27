@@ -2,6 +2,8 @@
 
 Static marketing + rivet lab for Prompt Chainmail.
 
+Also available in TypeScript ([`prompt-chainmail-ts`](https://github.com/prompt-chainmail/prompt-chainmail-ts)), Python ([`prompt-chainmail-py`](https://github.com/prompt-chainmail/prompt-chainmail-py)), Rust ([`prompt-chainmail-rs`](https://github.com/prompt-chainmail/prompt-chainmail-rs)), and models ([`prompt-chainmail-models`](https://github.com/prompt-chainmail/prompt-chainmail-models)).
+
 ```bash
 npm install
 npm run docs:generate

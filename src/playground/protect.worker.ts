@@ -1,5 +1,6 @@
 import { Chainmails } from "@prompt-chainmail/prompt-chainmail";
 import { forge, forgeChain } from "./protect-forge";
+import { warmClassifier } from "./warm-classifier";
 
 type ProtectRequest = {
   type: "protect";
@@ -13,7 +14,7 @@ type ProtectRequest = {
 self.postMessage({ type: "warming" });
 
 try {
-  await Chainmails.basic().protect("warm");
+  await warmClassifier(Chainmails);
   self.postMessage({ type: "ready" });
 } catch (error) {
   self.postMessage({

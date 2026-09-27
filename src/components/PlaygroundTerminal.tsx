@@ -46,12 +46,12 @@ export function PlaygroundTerminal({
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-2 text-[11px] uppercase tracking-wide text-[#FF7036]/80">
         <span>Output</span>
         <span className="inline-flex items-center gap-1.5 normal-case">
+          <span className="uppercase tracking-wide">{status}</span>
           <CopyButton
             text={output}
             label="Copy output"
             className="text-[#FF7036]/80 hover:bg-white/10 hover:text-[#FF7036]"
           />
-          <span className="uppercase tracking-wide">{status}</span>
         </span>
       </div>
       <pre

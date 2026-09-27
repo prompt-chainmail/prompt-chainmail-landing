@@ -154,7 +154,8 @@ describe("docs routes", () => {
     expect(screen.getByText("sanitized_html_tags")).toBeInTheDocument();
     expect(screen.queryByText("content")).not.toBeInTheDocument();
     expect(screen.queryByText(/Model classifier version/)).not.toBeInTheDocument();
-    expect(screen.getByText("blocks: no")).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Blocks" })).getByText("no")).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Classifier backed" })).getByText("no")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Waiting" })).not.toBeInTheDocument();
   });
 
@@ -162,15 +163,20 @@ describe("docs routes", () => {
     renderPath("/docs/role_confusion");
     expect(await screen.findByRole("heading", { name: "role_confusion" })).toBeInTheDocument();
     expect(screen.getByText("Flags")).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Classifier backed" })).getByText("yes")).toBeInTheDocument();
+    await userEvent.hover(screen.getByRole("button", { name: "About classifier backed" }));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Yes when this rivet uses the classifier.");
+    await userEvent.hover(screen.getByRole("button", { name: "About blocks" }));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Yes when this rivet can block the request.");
     expect(screen.getByText(/Model classifier version/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "2026.09.08" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Waiting" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Waiting" })).toBeInTheDocument();
   });
 
   it("shows blocks yes on the filter", async () => {
     renderPath("/docs/confidence_filter");
     expect(await screen.findByRole("heading", { name: "confidence_filter" })).toBeInTheDocument();
-    expect(screen.getByText("blocks: yes")).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Blocks" })).getByText("yes")).toBeInTheDocument();
   });
 
   it("unknown rivet", async () => {

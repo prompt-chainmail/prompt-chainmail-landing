@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { PlaygroundTerminal, terminalOutput } from "@/components/PlaygroundTerminal";
+import { PlaygroundTerminal } from "@/components/PlaygroundTerminal";
 import { fetchCatalog } from "@/docs/fetch-catalog";
 import { type ChainmailPresetId } from "@/playground/chainmail-presets";
 import {
@@ -132,11 +132,9 @@ export default function PlaygroundPage() {
         )}
         showRetry={evaluator.status === "error"}
         blocked={isBlocked(kind === "error" ? null : result)}
-        output={terminalOutput({
-          kind: kind === "error" ? "error" : kind,
-          json: result?.json,
-          error: result?.error,
-        })}
+        confidence={
+          kind === "error" ? undefined : result?.json.context.confidence
+        }
         shareUrl={shareResultsHref(
           searchParams,
           typeof window === "undefined"

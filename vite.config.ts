@@ -52,6 +52,11 @@ function staticShellPlugin() {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), staticShellPlugin()],
+  server: {
+    fs: {
+      allow: [root, join(root, "../prompt-chainmail-ts")],
+    },
+  },
   resolve: {
     alias: {
       "@": join(root, "src"),
@@ -59,6 +64,9 @@ export default defineConfig({
   },
   worker: {
     format: "es",
+  },
+  optimizeDeps: {
+    exclude: ["onnxruntime-web"],
   },
   test: {
     environment: "jsdom",

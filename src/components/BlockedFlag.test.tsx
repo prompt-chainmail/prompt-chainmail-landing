@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { BlockedFlag } from "./BlockedFlag";
 
 afterEach(() => {
@@ -8,26 +7,21 @@ afterEach(() => {
 });
 
 describe("BlockedFlag", () => {
-  it("does not copy while waiting", () => {
-    render(<BlockedFlag blocked={null} output='{"ok":true}' />);
-    expect(screen.getByRole("button", { name: "Waiting" })).toBeDisabled();
+  it("shows a waiting status", () => {
+    render(<BlockedFlag blocked={null} />);
+    expect(screen.getByRole("status", { name: "Waiting" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Waiting" })).not.toBeInTheDocument();
   });
 
-  it("copies passed output", async () => {
-    const user = userEvent.setup();
-    render(<BlockedFlag blocked={false} output='{"blocked":false}' />);
-    const status = screen.getByRole("button", { name: "Passed, Copy output" });
-    await user.click(status);
-    expect(await navigator.clipboard.readText()).toBe('{"blocked":false}');
-    expect(screen.getByRole("button", { name: "Passed, Copy output" })).toHaveTextContent(
-      "Copied",
-    );
+  it("shows safe without a copy action", () => {
+    render(<BlockedFlag blocked={false} />);
+    expect(screen.getByRole("status", { name: "safe" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Copy output/ })).not.toBeInTheDocument();
   });
 
-  it("copies blocked output", async () => {
-    const user = userEvent.setup();
-    render(<BlockedFlag blocked={true} output='{"blocked":true}' />);
-    await user.click(screen.getByRole("button", { name: "Blocked, Copy output" }));
-    expect(await navigator.clipboard.readText()).toBe('{"blocked":true}');
+  it("shows unsafe with the safety score", () => {
+    render(<BlockedFlag blocked={true} confidence={0.4} />);
+    expect(screen.getByRole("status", { name: "unsafe, safety 0.40" })).toBeInTheDocument();
+    expect(screen.getByText("safety 0.40")).toBeInTheDocument();
   });
 });

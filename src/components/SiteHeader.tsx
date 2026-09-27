@@ -1,10 +1,73 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import { Moon, Sun } from "lucide-react";
+import { ChevronDown, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { GITHUB_REPOS } from "@/lib/github";
 import { href, navItems } from "@/router/paths";
 import { useTheme } from "@/theme/theme-provider";
+
+function GithubMenu() {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const onPointer = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={root} className="relative">
+      <Button
+        variant="outline"
+        size="sm"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        onClick={() => setOpen((value) => !value)}
+      >
+        GitHub
+        <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+      </Button>
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 z-50 mt-2 min-w-36 rounded-xl border border-border bg-background p-1 shadow-sm"
+        >
+          {GITHUB_REPOS.map((repo) => (
+            <a
+              key={repo.id}
+              role="menuitem"
+              href={repo.href}
+              target="_blank"
+              rel="noreferrer"
+              className="block rounded-lg px-3 py-2 text-sm hover:bg-muted"
+              onClick={() => setOpen(false)}
+            >
+              {repo.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const { theme, toggle } = useTheme();
@@ -24,13 +87,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2 text-xs">
-          {GITHUB_REPOS.map((repo) => (
-            <Button key={repo.id} variant="outline" size="sm" asChild className="hidden sm:inline-flex">
-              <a href={repo.href} target="_blank" rel="noreferrer">
-                {repo.label}
-              </a>
-            </Button>
-          ))}
+          <GithubMenu />
           <div className="flex items-center gap-2 pl-2">
             <Sun className="h-3.5 w-3.5" />
             <Switch

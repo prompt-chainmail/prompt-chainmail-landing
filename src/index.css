@@ -80,20 +80,6 @@ body {
     radial-gradient(400px 200px at 50% 40%, #b6247218, transparent 50%);
 }
 
-.rivet-chain a {
-  animation: rise 800ms ease both;
-}
-
-.rivet-chain a:nth-child(2) { animation-delay: 80ms; }
-.rivet-chain a:nth-child(3) { animation-delay: 160ms; }
-.rivet-chain a:nth-child(4) { animation-delay: 240ms; }
-.rivet-chain a:nth-child(5) { animation-delay: 320ms; }
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 .terminal {
   background: #0a0908;
   border: 1px solid color-mix(in oklab, #ff7036 55%, #000);
@@ -142,7 +128,7 @@ body {
   animation: status-dot-in 480ms cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
 }
 
-.status-pill:disabled .status-pill-dot {
+.status-pill-waiting .status-pill-dot {
   animation: status-dot-wait 1.6s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
 }
 
@@ -155,7 +141,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rivet-chain a,
   body,
   .status-pill,
   .status-pill-dot,

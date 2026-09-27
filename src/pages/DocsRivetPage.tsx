@@ -1,12 +1,13 @@
-import { ArrowLeft } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, Info } from "lucide-react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { BlockedFlag } from "@/components/BlockedFlag";
 import { ModelMetaLine } from "@/components/ModelMetaLine";
-import { PlaygroundTerminal, terminalOutput } from "@/components/PlaygroundTerminal";
+import { PlaygroundTerminal } from "@/components/PlaygroundTerminal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { COMPOSER_TEXTAREA_CLASS, Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { fetchCatalog } from "@/docs/fetch-catalog";
@@ -15,6 +16,90 @@ import { usePlaygroundEvaluator } from "@/playground/PlaygroundEvaluatorProvider
 import { CLASSIFIER_RIVET_IDS } from "@/playground/evaluator-state";
 import type { ProtectResult } from "@/playground/protect-result";
 import { isBlocked } from "@/playground/protect-result";
+import type { RivetEntry } from "@/docs/catalog.types";
+
+const HIDDEN_FLAGS = new Set(["classifier_unavailable"]);
+
+const CLASSIFIER_BACKED_TIP = "Yes when this rivet uses the classifier.";
+
+const BLOCKS_TIP = "Yes when this rivet can block the request.";
+
+function InfoTip({ label, text }: { label: string; text: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          className="inline-flex text-muted-foreground hover:text-foreground"
+          aria-label={label}
+        >
+          <Info className="h-3.5 w-3.5" aria-hidden />
+        </button>
+      </TooltipTrigger>
+      <TooltipContent>{text}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+function MetaRow({
+  label,
+  tip,
+  children,
+}: {
+  label: string;
+  tip?: { label: string; text: string };
+  children: ReactNode;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="grid grid-cols-1 gap-2 py-3 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-6"
+    >
+      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        <span>{label}</span>
+        {tip && <InfoTip label={tip.label} text={tip.text} />}
+      </div>
+      <div className="min-w-0">{children}</div>
+    </div>
+  );
+}
+
+function RivetMeta({
+  rivet,
+  classifierBacked,
+}: {
+  rivet: RivetEntry;
+  classifierBacked: boolean;
+}) {
+  const flags = rivet.flags.filter((flag) => !HIDDEN_FLAGS.has(flag));
+  return (
+    <div className="mt-4 divide-y divide-border border-y border-border">
+      <MetaRow label="Flags">
+        {flags.length === 0 ? (
+          <span className="text-xs text-muted-foreground">—</span>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {flags.map((flag) => (
+              <Badge key={flag}>{flag}</Badge>
+            ))}
+          </div>
+        )}
+      </MetaRow>
+      <MetaRow
+        label="Classifier backed"
+        tip={{ label: "About classifier backed", text: CLASSIFIER_BACKED_TIP }}
+      >
+        <p className="font-mono text-xs text-foreground">
+          {classifierBacked ? "yes" : "no"}
+        </p>
+      </MetaRow>
+      <MetaRow label="Blocks" tip={{ label: "About blocks", text: BLOCKS_TIP }}>
+        <p className="font-mono text-xs text-foreground">{rivet.blocks ? "yes" : "no"}</p>
+      </MetaRow>
+    </div>
+  );
+}
 
 export default function DocsRivetPage() {
   const { rivet_id = "" } = useParams();
@@ -102,26 +187,8 @@ export default function DocsRivetPage() {
         <h1 className="font-mono text-3xl font-semibold tracking-tight">{rivet.id}</h1>
         {rivet.id === "confidence_filter" && <Badge>gate</Badge>}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted-foreground">Flags</span>
-        {rivet.flags.length === 0 ? (
-          <span className="text-xs text-muted-foreground">—</span>
-        ) : (
-          rivet.flags.map((flag) => <Badge key={flag}>{flag}</Badge>)
-        )}
-      </div>
+      <RivetMeta rivet={rivet} classifierBacked={classifierBacked} />
       <p className="mt-4 max-w-2xl text-[15px] leading-7 text-muted-foreground">{rivet.summary}</p>
-      <p className="mt-3 font-mono text-xs leading-5 text-muted-foreground">
-        blocks: {rivet.blocks ? "yes" : "no"}
-      </p>
-      {rivet.live && !rivet.blocks && rivet.id !== "confidence_filter" && (
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-          This rivet scores only. The lab run also forges{" "}
-          <code className="font-mono text-[13px] text-primary">confidenceFilter</code>{" "}
-          so Blocked can fire; the rivet itself does not set{" "}
-          <code className="font-mono text-[13px] text-primary">blocked</code>.
-        </p>
-      )}
       {rivet.id === "confidence_filter" && (
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
           Trust gate. Sets{" "}
@@ -192,11 +259,9 @@ export default function DocsRivetPage() {
                 {showRivetStatus && (
                   <BlockedFlag
                     blocked={blocked}
-                    output={terminalOutput({
-                      kind,
-                      json: result?.json,
-                      error: result?.error,
-                    })}
+                    confidence={
+                      kind === "error" ? undefined : result?.json.context.confidence
+                    }
                     className="h-11 shrink-0 py-0 sm:h-9"
                   />
                 )}
