@@ -598,8 +598,12 @@ export const CSS = `
 }
 .cm-root *{box-sizing:border-box}
 .cm-root code{font-family:var(--cm-mono);font-size:.92em}
-.cm-controls{margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
-.cm-box{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.cm-controls{margin:0 0 16px;display:flex;flex-direction:column;gap:16px;padding-left:40px}
+.cm-box{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cm-box:not(:last-child)::after{content:"";position:absolute;left:-26px;top:38px;bottom:-32px;width:2px;background:var(--accent-line);z-index:0}
+.cm-step{display:flex;align-items:center;min-height:22px}
+.cm-step-num{position:absolute;z-index:1;left:-14px;top:16px;transform:translateX(-100%);width:22px;height:22px;display:grid;place-items:center;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;line-height:1}
+.is-dark .cm-step-num{color:#1A0F0A}
 .cm-box-title{margin:0;font-size:12.5px;font-weight:600;color:var(--muted)}
 .cm-prompt{display:flex;flex-direction:column;gap:6px}
 .cm-prompt-row{display:flex;gap:8px;align-items:stretch}
@@ -622,6 +626,7 @@ export const CSS = `
 .cm-seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .cm-seg-sm button{font-size:11.5px;padding:3px 8px}
 .cm-engine{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+@media (max-width:639px){.cm-row2>.cm-engine{flex:1 1 100%}}
 .cm-switch{position:relative;width:40px;height:22px;flex:none;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .2s ease}
 .cm-switch-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease}
 .cm-switch[aria-checked="true"]{background:var(--accent)}
@@ -659,7 +664,7 @@ export const CSS = `
 .cm-speed button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .cm-root button:focus-visible,.cm-scrub:focus-visible,.cm-prompt-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cm-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
-.cm-stage{position:relative;background:var(--glow),var(--stage);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cm-stage{position:relative;background:var(--glow),var(--stage);border:1px solid var(--line);border-radius:14px}
 .cm-svg{display:block;width:100%;height:auto;font-family:var(--cm-sans)}
 .cm-hit{cursor:help;outline:none}
 .cm-legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);padding:5px 10px;border-radius:999px}

@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { createBrowserRouter, type RouteObject } from "react-router";
+import { createHashRouter, type RouteObject } from "react-router";
 import routesFile from "../routes.json";
 import { PAGE_LOADERS } from "./pages";
 import type { RouteNode, RoutesFile } from "./types";
@@ -27,7 +27,7 @@ function materialize(node: RouteNode): RouteObject {
 }
 
 export function createAppRouter() {
-  return createBrowserRouter(file.routes.map(materialize), {
+  return createHashRouter(file.routes.map(materialize), {
     basename: file.basename,
   });
 }

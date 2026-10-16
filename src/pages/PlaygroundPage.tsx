@@ -138,8 +138,8 @@ export default function PlaygroundPage() {
         shareUrl={shareResultsHref(
           searchParams,
           typeof window === "undefined"
-            ? "/playground"
-            : `${window.location.origin}${window.location.pathname}`,
+            ? "/#/playground"
+            : `${window.location.origin}${window.location.pathname}${window.location.hash.replace(/\?.*$/, "") || "#/"}`,
         )}
         model={
           stack.some((link) => CLASSIFIER_RIVET_IDS.has(link.rivet_id))

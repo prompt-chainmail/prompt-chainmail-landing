@@ -16,12 +16,12 @@ export default function HomePage() {
           Security you can put anywhere.
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          Drop a chain in front of the model on any stack. Offline
-          classifier, no API keys.
+          Guard each model handoff on any stack. Offline inference, compact,
+          no API keys.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild>
-            <Link to={playgroundHref()}>Open the playground</Link>
+            <Link to={playgroundHref("advanced")}>Open the playground</Link>
           </Button>
         </div>
         <pre className="mt-8 max-w-xl overflow-x-auto rounded-xl border border-border bg-card/60 p-4 text-sm">
@@ -36,11 +36,11 @@ export default function HomePage() {
           Example scenario
         </h3>
         <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
-          A planner fans a request out to three agents. Each one calls a tool
-          and hands the result back through its own{" "}
-          <code className="font-mono text-[0.92em] text-primary">PromptChainmail</code>,
-          composed for what that tool can return. The synthesizer only sees
-          what gets through.
+          A planner agent fans a request out to three other agents. Each agent
+          calls a tool and hands the result back through its own{" "}
+          <code className="font-mono text-[0.92em] text-primary">PromptChainmail</code>{" "}
+          guard, composed for what that tool can return. The synthesizer only
+          sees what gets through.
         </p>
         <div className="mt-8">
           <ChainmailFlow />

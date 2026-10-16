@@ -19,6 +19,7 @@ describe("routes.json", () => {
     expect(href("home")).toBe("/");
     expect(href("playground")).toBe("/playground");
     expect(playgroundHref()).toBe("/playground?chainmail=basic");
+    expect(playgroundHref("advanced")).toBe("/playground?chainmail=advanced");
   });
 
   it("hides Blog from the header while the post is unpublished", () => {

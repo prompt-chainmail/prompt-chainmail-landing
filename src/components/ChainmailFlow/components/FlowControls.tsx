@@ -12,7 +12,10 @@ export function FlowControls() {
       <div className="cm-controls">
         <section className="cm-box" aria-labelledby="cm-prompt-label">
         <form className="cm-prompt" onSubmit={(e) => { e.preventDefault(); submitPrompt(); }}>
-          <label className="cm-box-title" id="cm-prompt-label" htmlFor="cm-prompt-input">User prompt</label>
+          <div className="cm-step">
+            <span className="cm-step-num" aria-hidden="true">1</span>
+            <label className="cm-box-title" id="cm-prompt-label" htmlFor="cm-prompt-input">User prompt</label>
+          </div>
           <div className="cm-prompt-row">
             <input
               id="cm-prompt-input"
@@ -44,7 +47,10 @@ export function FlowControls() {
         </form>
         </section>
         <section className="cm-box" aria-labelledby="cm-scenarios-title">
-          <h3 className="cm-box-title" id="cm-scenarios-title">Scenarios</h3>
+          <div className="cm-step">
+            <span className="cm-step-num" aria-hidden="true">2</span>
+            <h3 className="cm-box-title" id="cm-scenarios-title">Scenarios</h3>
+          </div>
           <div className="cm-group" role="group" aria-label="Scenarios">
             {SCENARIOS.map((o) => (
               <button key={o.id} className="cm-chip" aria-pressed={scnId === o.id} onClick={() => setScnId(o.id)}>
@@ -54,7 +60,10 @@ export function FlowControls() {
           </div>
         </section>
         <section className="cm-box" aria-labelledby="cm-anim-title">
-          <h3 className="cm-box-title" id="cm-anim-title">Execution flow</h3>
+          <div className="cm-step">
+            <span className="cm-step-num" aria-hidden="true">3</span>
+            <h3 className="cm-box-title" id="cm-anim-title">Execution flow</h3>
+          </div>
           <div className="cm-row2">
           <div className={`cm-engine${guarded ? " is-ready" : ""}`}>
             <button

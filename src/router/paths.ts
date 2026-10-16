@@ -1,4 +1,5 @@
 import { generatePath } from "react-router";
+import type { ChainmailPresetId } from "@/playground/chainmail-presets";
 import routesFile from "../routes.json";
 import type { RouteNode, RoutesFile } from "./types";
 
@@ -48,8 +49,8 @@ export function href(
   return params ? generatePath(pattern, params) : pattern;
 }
 
-export function playgroundHref(): string {
-  return `${href("playground")}?chainmail=basic`;
+export function playgroundHref(preset: ChainmailPresetId = "basic"): string {
+  return `${href("playground")}?chainmail=${preset}`;
 }
 
 export function navItems(): { id: string; label: string; to: string }[] {
