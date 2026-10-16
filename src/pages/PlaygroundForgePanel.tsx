@@ -131,57 +131,64 @@ function ForgeRow({
       >
         <GripVertical className="h-3.5 w-3.5" aria-hidden />
       </button>
-      <RivetTooltip description={summary}>
+      <span
+        className={cn(
+          isTrustGate(link.rivet_id) ? gatePillClass : rivetPillClass,
+          "h-8 gap-0 overflow-hidden p-0",
+          !isTrustGate(link.rivet_id) && "hover:bg-primary/10",
+        )}
+      >
+        <RivetTooltip description={summary}>
+          <span className="inline-flex h-full items-center gap-1.5 px-3">
+            <span>{name_ts}</span>
+            {names.length > 0 && <span>(</span>}
+            {names.map((name, i) => (
+              <span key={name} className="inline-flex items-center">
+                {i > 0 && <span className="mr-1 text-primary/60">,</span>}
+                <ParamField
+                  name={name}
+                  value={link.params[name]}
+                  label={`${name_ts} ${name}`}
+                  onChange={(value) => onParam(name, value)}
+                />
+              </span>
+            ))}
+            {names.length > 0 && <span>)</span>}
+          </span>
+        </RivetTooltip>
         <span
           className={cn(
-            isTrustGate(link.rivet_id) ? gatePillClass : rivetPillClass,
-            "h-8 py-0",
-            !isTrustGate(link.rivet_id) && "hover:bg-primary/10",
+            "inline-flex h-full items-stretch border-l",
+            isTrustGate(link.rivet_id) ? "border-primary-foreground/30" : "border-primary/30",
           )}
         >
-          <span>{name_ts}</span>
-          {names.length > 0 && <span>(</span>}
-          {names.map((name, i) => (
-            <span key={name} className="inline-flex items-center">
-              {i > 0 && <span className="mr-1 text-primary/60">,</span>}
-              <ParamField
-                name={name}
-                value={link.params[name]}
-                label={`${name_ts} ${name}`}
-                onChange={(value) => onParam(name, value)}
-              />
-            </span>
-          ))}
-          {names.length > 0 && <span>)</span>}
+          <button
+            type="button"
+            className="px-2 hover:bg-foreground/10 disabled:opacity-30"
+            aria-label={`Move ${name_ts} up`}
+            disabled={index === 0}
+            onClick={() => onMove(-1)}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            className="border-l border-inherit px-2 hover:bg-foreground/10 disabled:opacity-30"
+            aria-label={`Move ${name_ts} down`}
+            disabled={index === total - 1}
+            onClick={() => onMove(1)}
+          >
+            ↓
+          </button>
+          <button
+            type="button"
+            className="border-l border-inherit px-2 hover:bg-foreground/10"
+            aria-label={`Remove ${name_ts}`}
+            onClick={onRemove}
+          >
+            ×
+          </button>
         </span>
-      </RivetTooltip>
-      <span className="flex items-center gap-0.5">
-        <button
-          type="button"
-          className="rounded-md px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
-          aria-label={`Move ${name_ts} up`}
-          disabled={index === 0}
-          onClick={() => onMove(-1)}
-        >
-          ↑
-        </button>
-        <button
-          type="button"
-          className="rounded-md px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
-          aria-label={`Move ${name_ts} down`}
-          disabled={index === total - 1}
-          onClick={() => onMove(1)}
-        >
-          ↓
-        </button>
-        <button
-          type="button"
-          className="rounded-md px-1.5 py-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-          aria-label={`Remove ${name_ts}`}
-          onClick={onRemove}
-        >
-          ×
-        </button>
       </span>
     </li>
   );

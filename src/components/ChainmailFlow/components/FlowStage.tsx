@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { useEffect, useRef, useState } from "react";
 import {
-  BENIGN_FLAGS, BUS_X, FINAL, IN_X0, LANES, LN_X0, LN_X1, MCP, MID, PLANNER, RIVETS, SYNTH, USER, VIEW,
+  BENIGN_FLAGS, BUS_X, FINAL, IN_X0, LANES, LN_X0, LN_X1, MCP, MID, PLANNER, RIVETS, SYNTH, USER, USER_PROMPT, VIEW,
   arcPts, callName, chainOf, clip, clamp01, convergeY, ctr, detectedIn, faces, gateStatus, gateX, iso,
   isTaskStage, laneY, lerp, msgParts, P, plain, posAt, pt, smooth, toolBox, top, workerBox,
 } from "../ChainmailFlow.utils";

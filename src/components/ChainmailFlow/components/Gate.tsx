@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { iso, P } from "../ChainmailFlow.utils";
+import { iso, P, smooth } from "../ChainmailFlow.utils";
 import { Box } from "./theme";
 
 export function gateParts({ COL, x, c, status, isFilter, hl, T, st, dropP }) {

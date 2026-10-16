@@ -2,6 +2,7 @@ import {
   Chainmails,
   PromptChainmail,
   Rivets,
+  confidenceFilter,
   type ChainmailRivet,
 } from "@prompt-chainmail/prompt-chainmail";
 import { rivetFactoryName } from "@/docs/catalog-id";
@@ -80,7 +81,7 @@ export function forge(rivet_id: string, params: Record<string, unknown>) {
       typeof params.confidence_filter === "number"
         ? params.confidence_filter
         : 0.6;
-    mail = mail.forge(Rivets.confidenceFilter(gate));
+    mail = mail.forge(confidenceFilter(gate));
   }
 
   return mail;

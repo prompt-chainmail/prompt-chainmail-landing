@@ -43,9 +43,9 @@ export function FlowControls() {
           </div>
         </form>
         </section>
-        <section className="cm-box" aria-labelledby="cm-templates-title">
-          <h3 className="cm-box-title" id="cm-templates-title">Attack templates</h3>
-          <div className="cm-group" role="group" aria-label="Attack templates">
+        <section className="cm-box" aria-labelledby="cm-scenarios-title">
+          <h3 className="cm-box-title" id="cm-scenarios-title">Scenarios</h3>
+          <div className="cm-group" role="group" aria-label="Scenarios">
             {SCENARIOS.map((o) => (
               <button key={o.id} className="cm-chip" aria-pressed={scnId === o.id} onClick={() => setScnId(o.id)}>
                 {o.label}
