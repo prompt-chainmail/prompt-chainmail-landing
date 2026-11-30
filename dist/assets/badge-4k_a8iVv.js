@@ -1,0 +1,1 @@
+import{t as e}from"./utils-DxeWUnxU.js";import{t}from"./jsx-runtime-CF3Ljf35.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`span`,{className:e(`inline-flex items-center rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground`,t),...r})}export{r as t};

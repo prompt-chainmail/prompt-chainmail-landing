@@ -1,0 +1,1 @@
+import{t as e}from"./components-BP3p_gBX.js";import{t}from"./jsx-runtime-CF3Ljf35.js";var n=t();function r(){return(0,n.jsx)(e,{})}export{r as default};

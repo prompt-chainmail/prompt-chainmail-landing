@@ -1,0 +1,1 @@
+import{t as e}from"./components-BP3p_gBX.js";import{t}from"./PlaygroundEvaluatorProvider-Ci3fTLr3.js";import{t as n}from"./jsx-runtime-CF3Ljf35.js";var r=n();function i(){return(0,r.jsx)(t,{children:(0,r.jsx)(e,{})})}export{i as default};

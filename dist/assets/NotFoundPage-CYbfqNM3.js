@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-CF3Ljf35.js";var t=e();function n(){return(0,t.jsxs)(`div`,{className:`mx-auto max-w-xl px-4 py-24 text-center`,children:[(0,t.jsx)(`h1`,{className:`text-3xl font-semibold`,children:`Missing page`}),(0,t.jsx)(`p`,{className:`mt-2 text-muted-foreground`,children:`That URL is not in the route table.`})]})}export{n as default};

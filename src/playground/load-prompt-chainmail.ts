@@ -1,7 +1,7 @@
 import { warmClassifier } from "./warm-classifier";
 
 export const PROMPT_CHAINMAIL_PACKAGE = "@prompt-chainmail/prompt-chainmail";
-export const PROMPT_CHAINMAIL_VERSION = "0.8.2";
+export const PROMPT_CHAINMAIL_VERSION = "0.8.3";
 
 /** Loads the installed package and warms its shared classifier session. */
 export async function loadPromptChainmail() {
