@@ -11,16 +11,7 @@ export function ModelMetaLine({
     return null;
   }
   const shortHash = model.sha256.slice(0, 12);
-  const version = (
-    <a
-      className="text-foreground underline-offset-2 hover:text-primary hover:underline"
-      href={model.href}
-      target="_blank"
-      rel="noreferrer"
-    >
-      {model.version}
-    </a>
-  );
+  const version = <span className="text-foreground">{model.version}</span>;
   const hash = (
     <span title={model.sha256} className="font-mono">
       {shortHash}…

@@ -156,6 +156,9 @@ describe("docs routes", () => {
     expect(screen.queryByText(/Model classifier version/)).not.toBeInTheDocument();
     expect(within(screen.getByRole("group", { name: "Blocks" })).getByText("no")).toBeInTheDocument();
     expect(within(screen.getByRole("group", { name: "Classifier backed" })).getByText("no")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Learn more" }),
+    ).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Waiting" })).not.toBeInTheDocument();
   });
 
@@ -164,12 +167,16 @@ describe("docs routes", () => {
     expect(await screen.findByRole("heading", { name: "role_confusion" })).toBeInTheDocument();
     expect(screen.getByText("Flags")).toBeInTheDocument();
     expect(within(screen.getByRole("group", { name: "Classifier backed" })).getByText("yes")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Learn more" })).toHaveAttribute(
+      "href",
+      "/classifier",
+    );
     await userEvent.hover(screen.getByRole("button", { name: "About classifier backed" }));
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Yes when this rivet uses the classifier.");
     await userEvent.hover(screen.getByRole("button", { name: "About blocks" }));
     expect(await screen.findByRole("tooltip")).toHaveTextContent("Yes when this rivet can block the request.");
     expect(screen.getByText(/Model classifier version/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "2026.09.08" })).toBeInTheDocument();
+    expect(screen.getByText("2026.09.08")).toBeInTheDocument();
     expect(screen.getByRole("status", { name: "Waiting" })).toBeInTheDocument();
   });
 

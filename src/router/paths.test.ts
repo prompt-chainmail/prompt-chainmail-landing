@@ -23,7 +23,11 @@ describe("routes.json", () => {
   });
 
   it("hides Blog from the header while the post is unpublished", () => {
-    expect(navItems().map((item) => item.label)).toEqual(["Docs", "Playground"]);
+    expect(navItems().map((item) => item.label)).toEqual([
+      "Docs",
+      "Playground",
+      "Classifier",
+    ]);
     expect(navItems().find((item) => item.id === "playground")?.to).toBe(
       "/playground?chainmail=basic",
     );

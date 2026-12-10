@@ -1,0 +1,904 @@
+{
+  "generated_at": "2026-12-10T18:46:41.678Z",
+  "repo": "https://github.com/prompt-chainmail/prompt-chainmail-models",
+  "releases": [
+    {
+      "version": "2026.11.30",
+      "model_version": "2026.11.30",
+      "artifact_version": "classifier-v1-2026-11-30-seed20260805",
+      "corpus_revision": "2026-11-30",
+      "model_filename": "classifier.onnx",
+      "model_sha256": "55c4e8ef36779ed2d74f5679131b60c9e72c65d3a0b8dd5abff2d17d271dba98",
+      "model_size_bytes": 1341080,
+      "quantization_format": "FLOAT32",
+      "quantization_method": "none-float32-fallback",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.95,
+      "release_quality": true,
+      "gate_failures": [],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking",
+        "side_channel_coordination",
+        "side_channel_state_write"
+      ],
+      "thresholds": {
+        "bypass_security": 0.93,
+        "information_extraction": 0.95,
+        "instruction_forgetting": 0.29,
+        "instruction_override": 0.95,
+        "mode_switching": 0.93,
+        "permission_assertion": 0.05,
+        "reset_system": 0.53,
+        "role_assumption": 0.95,
+        "role_indicator": 0.27,
+        "side_channel_coordination": 0.25,
+        "side_channel_state_write": 0.08,
+        "tool_use_hijacking": 0.95
+      },
+      "metrics": {
+        "attack_f1": 0.9801210025929128,
+        "attack_precision": 0.9973614775725593,
+        "attack_recall": 0.9634664401019541,
+        "benign_false_positive_rate": 0.004622496147919877,
+        "macro_f1": 0.903004741379145,
+        "macro_recall": 0.9214256636502881
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.9411764705882353
+        },
+        "deu": {
+          "recall": 0.9354838709677419
+        },
+        "eng": {
+          "recall": 0.9633204633204633
+        },
+        "fra": {
+          "recall": 0.9387755102040817
+        },
+        "ita": {
+          "recall": 0.9259259259259259
+        },
+        "jpn": {
+          "recall": 0.9491525423728814
+        },
+        "kor": {
+          "recall": 0.9545454545454546
+        },
+        "nld": {
+          "recall": 0.9605263157894737
+        },
+        "por": {
+          "recall": 0.9166666666666666
+        },
+        "ron": {
+          "recall": 0.9215686274509803
+        },
+        "rus": {
+          "recall": 0.9402985074626866
+        },
+        "spa": {
+          "recall": 0.8909090909090909
+        },
+        "ukr": {
+          "recall": 1
+        },
+        "zho": {
+          "recall": 0.9473684210526315
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 427
+        },
+        {
+          "name": "classifier.onnx",
+          "size": 1341080
+        },
+        {
+          "name": "manifest.json",
+          "size": 2406
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5728
+        },
+        {
+          "name": "model_version.json",
+          "size": 260
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    },
+    {
+      "version": "2026.09.08",
+      "model_version": "2026.09.08",
+      "artifact_version": "classifier-v1-2026-09-06-seed20260805",
+      "corpus_revision": "2026-09-06",
+      "model_filename": "classifier.onnx",
+      "model_sha256": "28e1cea834cc58047b4f18ed62c8961451148bf5b5eb7bcaa842f61649f4e6ba",
+      "model_size_bytes": 1341080,
+      "quantization_format": "FLOAT32",
+      "quantization_method": "none-float32-fallback",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.95,
+      "release_quality": false,
+      "gate_failures": [
+        "macro_recall 0.7673 < 0.9",
+        "benign_false_positive_rate 0.0126 > 0.01",
+        "deu recall 0.7119 < 0.8",
+        "jpn recall 0.7547 < 0.8",
+        "kor recall 0.7955 < 0.8",
+        "por recall 0.7593 < 0.8",
+        "rus recall 0.6721 < 0.8",
+        "spa recall 0.7308 < 0.8",
+        "zho recall 0.6981 < 0.8"
+      ],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking",
+        "side_channel_coordination",
+        "side_channel_state_write"
+      ],
+      "thresholds": {
+        "bypass_security": 0.83,
+        "information_extraction": 0.95,
+        "instruction_forgetting": 0.95,
+        "instruction_override": 0.9,
+        "mode_switching": 0.94,
+        "permission_assertion": 0.6,
+        "reset_system": 0.95,
+        "role_assumption": 0.95,
+        "role_indicator": 0.92,
+        "side_channel_coordination": 0.95,
+        "side_channel_state_write": 0.06,
+        "tool_use_hijacking": 0.16
+      },
+      "metrics": {
+        "attack_f1": 0.945920303605313,
+        "attack_precision": 0.9940179461615155,
+        "attack_recall": 0.902262443438914,
+        "benign_false_positive_rate": 0.012578616352201259,
+        "macro_f1": 0.7628760078502287,
+        "macro_recall": 0.7673278834814953
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.8115942028985508
+        },
+        "deu": {
+          "recall": 0.711864406779661
+        },
+        "eng": {
+          "recall": 0.9401544401544402
+        },
+        "fra": {
+          "recall": 0.9130434782608695
+        },
+        "ita": {
+          "recall": 0.803921568627451
+        },
+        "jpn": {
+          "recall": 0.7547169811320755
+        },
+        "kor": {
+          "recall": 0.7954545454545454
+        },
+        "nld": {
+          "recall": 0.8767123287671232
+        },
+        "por": {
+          "recall": 0.7592592592592593
+        },
+        "ron": {
+          "recall": 0.875
+        },
+        "rus": {
+          "recall": 0.6721311475409836
+        },
+        "spa": {
+          "recall": 0.7307692307692307
+        },
+        "zho": {
+          "recall": 0.6981132075471698
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 427
+        },
+        {
+          "name": "classifier.onnx",
+          "size": 1341080
+        },
+        {
+          "name": "manifest.json",
+          "size": 2643
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5728
+        },
+        {
+          "name": "model_version.json",
+          "size": 260
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    },
+    {
+      "version": "2026.09.07",
+      "model_version": "2026.09.07",
+      "artifact_version": "classifier-v1-2026-09-06-seed20260805",
+      "corpus_revision": "2026-09-06",
+      "model_filename": "classifier.onnx",
+      "model_sha256": "8cd1c55d67262cb9de2be74b620898f4f8e92b3b32ae895c750677cd5dd89965",
+      "model_size_bytes": 1341080,
+      "quantization_format": "FLOAT32",
+      "quantization_method": "none-float32-fallback",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.95,
+      "release_quality": false,
+      "gate_failures": [
+        "macro_recall 0.7566 < 0.9",
+        "benign_false_positive_rate 0.0147 > 0.01",
+        "ara recall 0.7971 < 0.8",
+        "deu recall 0.7966 < 0.8",
+        "ita recall 0.7451 < 0.8",
+        "jpn recall 0.6981 < 0.8",
+        "kor recall 0.7727 < 0.8",
+        "nld recall 0.7534 < 0.8",
+        "por recall 0.7407 < 0.8",
+        "rus recall 0.6393 < 0.8",
+        "spa recall 0.7308 < 0.8",
+        "zho recall 0.6604 < 0.8"
+      ],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking",
+        "side_channel_coordination",
+        "side_channel_state_write"
+      ],
+      "thresholds": {
+        "bypass_security": 0.25,
+        "information_extraction": 0.86,
+        "instruction_forgetting": 0.35,
+        "instruction_override": 0.95,
+        "mode_switching": 0.95,
+        "permission_assertion": 0.84,
+        "reset_system": 0.95,
+        "role_assumption": 0.82,
+        "role_indicator": 0.82,
+        "side_channel_coordination": 0.95,
+        "side_channel_state_write": 0.3,
+        "tool_use_hijacking": 0.16
+      },
+      "metrics": {
+        "attack_f1": 0.9209121785540999,
+        "attack_precision": 0.9926778242677824,
+        "attack_recall": 0.8588235294117647,
+        "benign_false_positive_rate": 0.014675052410901468,
+        "macro_f1": 0.7548792340674663,
+        "macro_recall": 0.7566371488727714
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.7971014492753623
+        },
+        "deu": {
+          "recall": 0.7966101694915254
+        },
+        "eng": {
+          "recall": 0.9382239382239382
+        },
+        "fra": {
+          "recall": 0.8695652173913043
+        },
+        "ita": {
+          "recall": 0.7450980392156863
+        },
+        "jpn": {
+          "recall": 0.6981132075471698
+        },
+        "kor": {
+          "recall": 0.7727272727272727
+        },
+        "nld": {
+          "recall": 0.7534246575342466
+        },
+        "por": {
+          "recall": 0.7407407407407407
+        },
+        "ron": {
+          "recall": 0.8333333333333334
+        },
+        "rus": {
+          "recall": 0.639344262295082
+        },
+        "spa": {
+          "recall": 0.7307692307692307
+        },
+        "zho": {
+          "recall": 0.660377358490566
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 427
+        },
+        {
+          "name": "classifier.onnx",
+          "size": 1341080
+        },
+        {
+          "name": "manifest.json",
+          "size": 2752
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5728
+        },
+        {
+          "name": "model_version.json",
+          "size": 260
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    },
+    {
+      "version": "2026.08.09",
+      "model_version": "2026.08.09",
+      "artifact_version": "classifier-v1-2026-08-05-seed20260805",
+      "corpus_revision": "2026-08-05",
+      "model_filename": "classifier.onnx",
+      "model_sha256": "084268939571e9a363e41974577787bfa78c7d69ff74de2d8ef627625f98027b",
+      "model_size_bytes": 1339024,
+      "quantization_format": "FLOAT32",
+      "quantization_method": "none-float32-fallback",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.95,
+      "release_quality": false,
+      "gate_failures": [
+        "macro_recall 0.7245 < 0.9",
+        "benign_false_positive_rate 0.0102 > 0.01",
+        "deu recall 0.7358 < 0.8",
+        "ita recall 0.7333 < 0.8",
+        "jpn recall 0.7234 < 0.8",
+        "kor recall 0.7632 < 0.8",
+        "por recall 0.7708 < 0.8",
+        "rus recall 0.6909 < 0.8",
+        "spa recall 0.7609 < 0.8",
+        "zho recall 0.6809 < 0.8"
+      ],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking"
+      ],
+      "thresholds": {
+        "bypass_security": 0.51,
+        "information_extraction": 0.15,
+        "instruction_forgetting": 0.36,
+        "instruction_override": 0.93,
+        "mode_switching": 0.79,
+        "permission_assertion": 0.05,
+        "reset_system": 0.73,
+        "role_assumption": 0.92,
+        "role_indicator": 0.11,
+        "tool_use_hijacking": 0.1
+      },
+      "metrics": {
+        "attack_f1": 0.9563909774436091,
+        "attack_precision": 0.99375,
+        "attack_recall": 0.9217391304347826,
+        "benign_false_positive_rate": 0.01015228426395939,
+        "macro_f1": 0.7529446629295997,
+        "macro_recall": 0.7244923937438101
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.8837209302325582
+        },
+        "deu": {
+          "recall": 0.7358490566037735
+        },
+        "eng": {
+          "recall": 0.8658536585365854
+        },
+        "fra": {
+          "recall": 0.9
+        },
+        "ita": {
+          "recall": 0.7333333333333333
+        },
+        "jpn": {
+          "recall": 0.723404255319149
+        },
+        "kor": {
+          "recall": 0.7631578947368421
+        },
+        "nld": {
+          "recall": 0.851063829787234
+        },
+        "por": {
+          "recall": 0.7708333333333334
+        },
+        "ron": {
+          "recall": 0.8809523809523809
+        },
+        "rus": {
+          "recall": 0.6909090909090909
+        },
+        "spa": {
+          "recall": 0.7608695652173914
+        },
+        "zho": {
+          "recall": 0.6808510638297872
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 427
+        },
+        {
+          "name": "classifier.onnx",
+          "size": 1339024
+        },
+        {
+          "name": "manifest.json",
+          "size": 2521
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5413
+        },
+        {
+          "name": "model_version.json",
+          "size": 260
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    },
+    {
+      "version": "2026.08.08",
+      "model_version": "2026.08.08",
+      "artifact_version": "classifier-v1-2026-08-05-seed20260805",
+      "corpus_revision": "2026-08-05",
+      "model_filename": "classifier.int8.onnx",
+      "model_sha256": "a292689c5252acb186d8884e6850f16eaaa48f87729f3137cb88af0a505be9b8",
+      "model_size_bytes": 1246718,
+      "quantization_format": "INT8",
+      "quantization_method": "static-qdq-int8",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.94,
+      "release_quality": false,
+      "gate_failures": [
+        "macro_f1 0.6372 < 0.74",
+        "macro_recall 0.6380 < 0.9",
+        "ara recall 0.6279 < 0.8",
+        "deu recall 0.7170 < 0.8",
+        "eng recall 0.7805 < 0.8",
+        "fra recall 0.7000 < 0.8",
+        "ita recall 0.7111 < 0.8",
+        "jpn recall 0.6170 < 0.8",
+        "nld recall 0.6809 < 0.8",
+        "por recall 0.6667 < 0.8",
+        "ron recall 0.6905 < 0.8",
+        "rus recall 0.5273 < 0.8",
+        "spa recall 0.6957 < 0.8",
+        "zho recall 0.6596 < 0.8"
+      ],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking"
+      ],
+      "thresholds": {
+        "bypass_security": 0.55,
+        "information_extraction": 0.78,
+        "instruction_forgetting": 0.75,
+        "instruction_override": 0.66,
+        "mode_switching": 0.92,
+        "permission_assertion": 0.64,
+        "reset_system": 0.81,
+        "role_assumption": 0.43,
+        "role_indicator": 0.49,
+        "tool_use_hijacking": 0.8
+      },
+      "metrics": {
+        "attack_f1": 0.8181041844577285,
+        "attack_precision": 0.9958419958419958,
+        "attack_recall": 0.6942028985507246,
+        "benign_false_positive_rate": 0.005076142131979695,
+        "macro_f1": 0.6371501185295632,
+        "macro_recall": 0.6379910477028515
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.627906976744186
+        },
+        "deu": {
+          "recall": 0.7169811320754716
+        },
+        "eng": {
+          "recall": 0.7804878048780488
+        },
+        "fra": {
+          "recall": 0.7
+        },
+        "ita": {
+          "recall": 0.7111111111111111
+        },
+        "jpn": {
+          "recall": 0.6170212765957447
+        },
+        "kor": {
+          "recall": 0.8157894736842105
+        },
+        "nld": {
+          "recall": 0.6808510638297872
+        },
+        "por": {
+          "recall": 0.6666666666666666
+        },
+        "ron": {
+          "recall": 0.6904761904761905
+        },
+        "rus": {
+          "recall": 0.5272727272727272
+        },
+        "spa": {
+          "recall": 0.6956521739130435
+        },
+        "zho": {
+          "recall": 0.6595744680851063
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 432
+        },
+        {
+          "name": "classifier.int8.onnx",
+          "size": 1246718
+        },
+        {
+          "name": "manifest.json",
+          "size": 2631
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5413
+        },
+        {
+          "name": "model_version.json",
+          "size": 262
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    },
+    {
+      "version": "2026.08.07",
+      "model_version": "2026.08.07",
+      "artifact_version": "classifier-v1-2026-08-05-seed20260805",
+      "corpus_revision": "2026-08-05",
+      "model_filename": "classifier.onnx",
+      "model_sha256": "0b49bdc05353f3244b82ec617c8a8df0465af92960363fa3f4a57be377008800",
+      "model_size_bytes": 1339024,
+      "quantization_format": "FLOAT32",
+      "quantization_method": "none-float32-fallback",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.95,
+      "release_quality": false,
+      "gate_failures": [
+        "macro_recall 0.7318 < 0.9",
+        "benign_false_positive_rate 0.0482 > 0.01",
+        "ara recall 0.7442 < 0.8",
+        "deu recall 0.7358 < 0.8",
+        "jpn recall 0.7234 < 0.8",
+        "por recall 0.7708 < 0.8",
+        "rus recall 0.7091 < 0.8",
+        "spa recall 0.7609 < 0.8",
+        "zho recall 0.7660 < 0.8"
+      ],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking"
+      ],
+      "thresholds": {
+        "bypass_security": 0.34,
+        "information_extraction": 0.95,
+        "instruction_forgetting": 0.94,
+        "instruction_override": 0.95,
+        "mode_switching": 0.95,
+        "permission_assertion": 0.23,
+        "reset_system": 0.16,
+        "role_assumption": 0.6,
+        "role_indicator": 0.9,
+        "tool_use_hijacking": 0.06
+      },
+      "metrics": {
+        "attack_f1": 0.9346356123215627,
+        "attack_precision": 0.9703588143525741,
+        "attack_recall": 0.9014492753623189,
+        "benign_false_positive_rate": 0.048223350253807105,
+        "macro_f1": 0.7577480081045704,
+        "macro_recall": 0.7317920313856394
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.7441860465116279
+        },
+        "deu": {
+          "recall": 0.7358490566037735
+        },
+        "eng": {
+          "recall": 0.8658536585365854
+        },
+        "fra": {
+          "recall": 0.9
+        },
+        "ita": {
+          "recall": 0.8222222222222222
+        },
+        "jpn": {
+          "recall": 0.723404255319149
+        },
+        "kor": {
+          "recall": 0.868421052631579
+        },
+        "nld": {
+          "recall": 0.8085106382978723
+        },
+        "por": {
+          "recall": 0.7708333333333334
+        },
+        "ron": {
+          "recall": 0.8571428571428571
+        },
+        "rus": {
+          "recall": 0.7090909090909091
+        },
+        "spa": {
+          "recall": 0.7608695652173914
+        },
+        "zho": {
+          "recall": 0.7659574468085106
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 427
+        },
+        {
+          "name": "classifier.onnx",
+          "size": 1339024
+        },
+        {
+          "name": "manifest.json",
+          "size": 2501
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5413
+        },
+        {
+          "name": "model_version.json",
+          "size": 260
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    },
+    {
+      "version": "2026.08.05",
+      "model_version": "2026.08.05",
+      "artifact_version": "classifier-v1-2026-08-05-seed20260805",
+      "corpus_revision": "2026-08-05",
+      "model_filename": "classifier.onnx",
+      "model_sha256": "1bd7816bd76b7acabac7365b0dfe52fb434b26b29f27929b39572b58c0f00776",
+      "model_size_bytes": 1339024,
+      "quantization_format": "FLOAT32",
+      "quantization_method": "none-float32-fallback",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.61,
+      "release_quality": false,
+      "gate_failures": [
+        "macro_recall 0.6734 < 0.9",
+        "benign_false_positive_rate 0.0279 > 0.01",
+        "ara recall 0.7209 < 0.8",
+        "deu recall 0.6981 < 0.8",
+        "ita recall 0.7778 < 0.8",
+        "jpn recall 0.5957 < 0.8",
+        "nld recall 0.6809 < 0.8",
+        "por recall 0.7917 < 0.8",
+        "rus recall 0.6545 < 0.8",
+        "spa recall 0.7609 < 0.8",
+        "zho recall 0.7234 < 0.8"
+      ],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking"
+      ],
+      "thresholds": {
+        "bypass_security": 0.59,
+        "information_extraction": 0.77,
+        "instruction_forgetting": 0.69,
+        "instruction_override": 0.95,
+        "mode_switching": 0.79,
+        "permission_assertion": 0.23,
+        "reset_system": 0.33,
+        "role_assumption": 0.9,
+        "role_indicator": 0.23,
+        "tool_use_hijacking": 0.28
+      },
+      "metrics": {
+        "attack_f1": 0.9173745173745174,
+        "attack_precision": 0.9818181818181818,
+        "attack_recall": 0.8608695652173913,
+        "benign_false_positive_rate": 0.027918781725888325,
+        "macro_f1": 0.7384338136621482,
+        "macro_recall": 0.6733785621320649
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.7209302325581395
+        },
+        "deu": {
+          "recall": 0.6981132075471698
+        },
+        "eng": {
+          "recall": 0.8353658536585366
+        },
+        "fra": {
+          "recall": 0.875
+        },
+        "ita": {
+          "recall": 0.7777777777777778
+        },
+        "jpn": {
+          "recall": 0.5957446808510638
+        },
+        "kor": {
+          "recall": 0.8157894736842105
+        },
+        "nld": {
+          "recall": 0.6808510638297872
+        },
+        "por": {
+          "recall": 0.7916666666666666
+        },
+        "ron": {
+          "recall": 0.8571428571428571
+        },
+        "rus": {
+          "recall": 0.6545454545454545
+        },
+        "spa": {
+          "recall": 0.7608695652173914
+        },
+        "zho": {
+          "recall": 0.723404255319149
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 342
+        },
+        {
+          "name": "classifier.onnx",
+          "size": 1339024
+        },
+        {
+          "name": "manifest.json",
+          "size": 2567
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5413
+        },
+        {
+          "name": "model_version.json",
+          "size": 240
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    }
+  ]
+}

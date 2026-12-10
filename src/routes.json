@@ -27,6 +27,12 @@
           ]
         },
         {
+          "id": "classifier",
+          "path": "classifier",
+          "page": "classifier",
+          "nav": "Classifier"
+        },
+        {
           "id": "blog",
           "path": "blog",
           "page": "blog_layout",

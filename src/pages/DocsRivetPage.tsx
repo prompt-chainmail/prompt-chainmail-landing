@@ -90,9 +90,19 @@ function RivetMeta({
         label="Classifier backed"
         tip={{ label: "About classifier backed", text: CLASSIFIER_BACKED_TIP }}
       >
-        <p className="font-mono text-xs text-foreground">
-          {classifierBacked ? "yes" : "no"}
-        </p>
+        <div className="flex items-center gap-2">
+          <p className="font-mono text-xs text-foreground">
+            {classifierBacked ? "yes" : "no"}
+          </p>
+          {classifierBacked ? (
+            <Link
+              to={href("classifier")}
+              className="text-xs text-primary hover:underline"
+            >
+              Learn more
+            </Link>
+          ) : null}
+        </div>
       </MetaRow>
       <MetaRow label="Blocks" tip={{ label: "About blocks", text: BLOCKS_TIP }}>
         <p className="font-mono text-xs text-foreground">{rivet.blocks ? "yes" : "no"}</p>

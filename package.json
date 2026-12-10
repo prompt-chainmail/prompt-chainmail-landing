@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "docs:generate": "tsx scripts/docs-generate.ts",
+    "models:generate": "tsx scripts/models-generate.ts",
     "test": "vitest run",
     "build": "npm run docs:generate && tsc -b && vite build",
     "lint": "oxlint",
