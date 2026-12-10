@@ -8,9 +8,21 @@ import { defineConfig } from "vitest/config";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
+/** GitHub project Pages serves the site under `/<repo>/`. Local builds stay at `/`. */
+function pagesBase(): string {
+  const raw = process.env.PAGES_BASE_PATH?.trim();
+  if (!raw || raw === "/") return "/";
+  const withLeading = raw.startsWith("/") ? raw : `/${raw}`;
+  return withLeading.endsWith("/") ? withLeading : `${withLeading}/`;
+}
+
 function staticShellPlugin() {
+  let base = "/";
   return {
     name: "static-shells",
+    configResolved(config: { base: string }) {
+      base = config.base;
+    },
     closeBundle() {
       const dist = join(root, "dist");
       const indexPath = join(dist, "index.html");
@@ -30,7 +42,7 @@ function staticShellPlugin() {
         const slug = String(data.slug);
         const title = String(data.title);
         const description = String(data.description);
-        const canonical = `/blog/${slug}`;
+        const canonical = `${base}blog/${slug}`;
         let html = index
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
           .replace(
@@ -51,6 +63,7 @@ function staticShellPlugin() {
 }
 
 export default defineConfig({
+  base: pagesBase(),
   plugins: [react(), tailwindcss(), staticShellPlugin()],
   server: {
     fs: {
