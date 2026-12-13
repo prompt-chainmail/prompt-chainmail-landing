@@ -22,12 +22,25 @@ function readTheme(): Theme {
     : "light";
 }
 
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  root.classList.toggle("dark", theme === "dark");
+  root.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(readTheme);
+  const [theme, setTheme] = useState<Theme>(() => {
+    const initial = readTheme();
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.toggle("dark", initial === "dark");
+      document.documentElement.setAttribute("data-theme", initial);
+    }
+    return initial;
+  });
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
+    applyTheme(theme);
   }, [theme]);
 
   return (

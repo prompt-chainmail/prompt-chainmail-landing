@@ -37,7 +37,7 @@ export default function DocsIndexPage() {
             value={q}
             onValueChange={setQ}
           />
-          <CommandList>
+          <CommandList className="overflow-hidden">
             <ScrollArea className="max-h-[min(70vh,640px)]">
               <div className="flex flex-col gap-0.5 p-1">
                 {rivets.map((rivet) => (
