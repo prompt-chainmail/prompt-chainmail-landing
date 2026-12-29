@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import userEvent from "@testing-library/user-event";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { ThemeProvider } from "@/theme/theme-provider";
 import ClassifierPage from "./ClassifierPage";
@@ -38,8 +38,8 @@ describe("ClassifierPage", () => {
 
   it("shows language recall and per-label thresholds", async () => {
     renderPage();
-    const recall = screen.getByRole("tablist", { name: "Recall display" });
-    expect(within(recall).getByRole("tab", { name: "Chart", selected: true })).toBeDefined();
+    const recall = screen.getByRole("combobox", { name: "Recall display" });
+    expect(recall).toHaveValue("chart");
     const chart = screen.getByRole("img", { name: "Recall by language" });
     expect(chart.querySelector("rect")).not.toBeNull();
     await userEvent.hover(chart.querySelector("rect")!);
@@ -55,7 +55,7 @@ describe("ClassifierPage", () => {
     ).toBeDefined();
     expect(screen.queryByText(/The solid bar is/)).toBeNull();
 
-    await userEvent.click(within(recall).getByRole("tab", { name: "Table" }));
+    await userEvent.selectOptions(recall, "table");
     expect(screen.getAllByText("+16.01 pp").length).toBeGreaterThan(0);
     expect(screen.getByText(/Change is percentage points versus 2026.09.08/)).toBeDefined();
 
@@ -65,11 +65,11 @@ describe("ClassifierPage", () => {
 
   it("switches the performance chart between metrics", async () => {
     renderPage();
-    const recallTab = screen.getByRole("tab", { name: "Recall" });
-    await userEvent.click(recallTab);
+    const metric = screen.getByRole("combobox", { name: "Metric" });
+    await userEvent.selectOptions(metric, "attack_recall");
     expect(screen.getAllByText("0.9635").length).toBeGreaterThan(0);
 
-    await userEvent.click(screen.getByRole("tab", { name: "FPR" }));
+    await userEvent.selectOptions(metric, "benign_false_positive_rate");
     expect(screen.getAllByText("0.46%").length).toBeGreaterThan(0);
     expect(screen.getByText(/Lower is better/)).toBeDefined();
   });
@@ -80,8 +80,8 @@ describe("ClassifierPage", () => {
       screen.getByRole("heading", { level: 2, name: "Runtime baseline" }),
     ).toBeDefined();
     expect(screen.getByText("Rivet profile")).toBeDefined();
-    const runtime = screen.getByRole("tablist", { name: "Display" });
-    expect(within(runtime).getByRole("tab", { name: "Chart", selected: true })).toBeDefined();
+    const runtime = screen.getByRole("combobox", { name: "Display" });
+    expect(runtime).toHaveValue("chart");
     const chart = screen.getByRole("img", { name: /Runtime baseline, log scale/ });
     const bar = chart.querySelector("rect");
     expect(bar).not.toBeNull();
@@ -89,15 +89,15 @@ describe("ClassifierPage", () => {
     expect(screen.getByRole("tooltip").textContent).toContain("0.085 ms");
     expect(screen.getByText(/The scale is logarithmic, in milliseconds/)).toBeDefined();
 
-    const scale = screen.getByRole("tablist", { name: "Scale" });
-    await userEvent.click(within(scale).getByRole("tab", { name: "Linear" }));
+    const scale = screen.getByRole("combobox", { name: "Scale" });
+    await userEvent.selectOptions(scale, "linear");
     expect(screen.getByRole("img", { name: /Runtime baseline, linear scale/ })).toBeDefined();
     expect(screen.getByText(/The scale is linear, in milliseconds/)).toBeDefined();
 
-    await userEvent.click(within(runtime).getByRole("tab", { name: "Table" }));
+    await userEvent.selectOptions(runtime, "table");
     expect(screen.getAllByText("0.272").length).toBeGreaterThan(0);
 
-    await userEvent.click(screen.getByRole("tab", { name: "Basic" }));
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Rivet profile" }), "basic");
     expect(screen.getAllByText("0.110").length).toBeGreaterThan(0);
     expect(screen.queryByText("0.272")).toBeNull();
   });

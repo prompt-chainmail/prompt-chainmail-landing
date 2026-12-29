@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { GlassPanel } from "@/components/GlassPanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import {
   formatBytes,
   formatDelta,
@@ -143,28 +144,18 @@ function PerformancePanel() {
     <GlassPanel className="min-w-0">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <h2 className="text-lg font-semibold tracking-tight">Release performance</h2>
-        <div
-          role="tablist"
+        <Select
           aria-label="Metric"
-          className="flex flex-wrap rounded-full border border-border bg-muted/60 p-1"
+          className="w-auto min-w-36"
+          value={metric}
+          onChange={(event) => setMetric(event.target.value as PerformanceMetricId)}
         >
           {PERFORMANCE_METRICS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={metric === item.id}
-              onClick={() => setMetric(item.id)}
-              className={
-                metric === item.id
-                  ? "rounded-full bg-primary/15 px-3 py-1 text-xs font-medium text-primary"
-                  : "rounded-full px-3 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-              }
-            >
+            <option key={item.id} value={item.id}>
               {item.label}
-            </button>
+            </option>
           ))}
-        </div>
+        </Select>
       </div>
       <div className="mt-8 flex min-w-0 gap-2">
         <div className="relative h-44 w-9 shrink-0">
@@ -539,7 +530,7 @@ function LanguageRecall() {
     <GlassPanel className="min-w-0">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-lg font-semibold tracking-tight">Recall by language</h2>
-        <PillTabs
+        <ChoiceSelect
           label="Recall display"
           value={view}
           onChange={setView}
@@ -918,7 +909,7 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-function PillTabs<T extends string>({
+function ChoiceSelect<T extends string>({
   label,
   value,
   options,
@@ -930,28 +921,18 @@ function PillTabs<T extends string>({
   onChange: (id: T) => void;
 }) {
   return (
-    <div
-      role="tablist"
+    <Select
       aria-label={label}
-      className="flex flex-wrap rounded-full border border-border bg-muted/60 p-1"
+      className="w-auto min-w-32"
+      value={value}
+      onChange={(event) => onChange(event.target.value as T)}
     >
       {options.map((option) => (
-        <button
-          key={option.id}
-          type="button"
-          role="tab"
-          aria-selected={value === option.id}
-          onClick={() => onChange(option.id)}
-          className={
-            value === option.id
-              ? "rounded-full bg-primary/15 px-3 py-1 text-xs font-medium text-primary"
-              : "rounded-full px-3 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
-          }
-        >
+        <option key={option.id} value={option.id}>
           {option.label}
-        </button>
+        </option>
       ))}
-    </div>
+    </Select>
   );
 }
 
@@ -1168,7 +1149,7 @@ function RuntimeBaseline() {
     <GlassPanel className="min-w-0">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-lg font-semibold tracking-tight">Runtime baseline</h2>
-        <PillTabs
+        <ChoiceSelect
           label="Display"
           value={view}
           onChange={setView}
@@ -1181,7 +1162,7 @@ function RuntimeBaseline() {
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-muted-foreground">Rivet profile</span>
-          <PillTabs
+          <ChoiceSelect
             label="Rivet profile"
             value={chain}
             onChange={setChain}
@@ -1194,7 +1175,7 @@ function RuntimeBaseline() {
         {view === "chart" ? (
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-muted-foreground">Scale</span>
-            <PillTabs
+            <ChoiceSelect
               label="Scale"
               value={scale}
               onChange={setScale}

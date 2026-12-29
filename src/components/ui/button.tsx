@@ -5,20 +5,22 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  "inline-flex items-center justify-center gap-1.5 rounded-[6px] font-[family-name:var(--font-control)] text-[13px] font-medium leading-none tracking-normal transition-[background-color,border-color,box-shadow,filter,color] disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color-mix(in_oklab,var(--ring)_45%,transparent)]",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default:
+          "border border-transparent bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] hover:brightness-[1.04] active:brightness-95",
         outline:
-          "border border-border bg-transparent hover:bg-muted text-foreground",
-        ghost: "hover:bg-muted text-foreground",
+          "border border-border bg-background text-foreground shadow-[0_0.5px_1px_rgba(18,16,14,0.08)] hover:bg-muted active:bg-muted/80 dark:shadow-[0_0.5px_1px_rgba(0,0,0,0.35)]",
+        ghost:
+          "border border-transparent bg-transparent text-foreground hover:bg-muted active:bg-muted/80",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4",
-        sm: "h-8 px-3 text-xs",
-        icon: "h-9 w-9",
+        default: "h-10 px-3 sm:h-8",
+        sm: "h-9 px-2.5 text-xs sm:h-7",
+        icon: "h-10 w-10 sm:h-8 sm:w-8",
       },
     },
     defaultVariants: {

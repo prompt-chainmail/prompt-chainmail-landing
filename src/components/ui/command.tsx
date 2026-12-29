@@ -21,11 +21,11 @@ export function CommandInput({
 }: ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div className="border-b border-border/80 bg-muted/50 px-3 py-3">
-      <label className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 shadow-sm focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/30">
-        <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
+      <label className="os-field flex h-10 items-center gap-2 px-2 sm:h-8">
+        <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
         <CommandPrimitive.Input
           className={cn(
-            "h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground",
+            "h-full w-full bg-transparent font-[family-name:var(--font-control)] text-[13px] outline-none placeholder:text-muted-foreground",
             className,
           )}
           {...props}

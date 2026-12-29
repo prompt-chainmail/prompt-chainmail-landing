@@ -20,6 +20,7 @@ import { CopyToClipboard } from "@/components/CopyToClipboard";
 import { RivetTooltip } from "@/components/RivetTooltip";
 import { SyntaxCode } from "@/components/SyntaxCode";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import type { RivetEntry } from "@/docs/catalog.types";
 import {
@@ -70,7 +71,7 @@ function ParamField({
         step={stepped ? 0.05 : 1}
         min={stepped ? 0 : 1}
         max={stepped ? 1 : undefined}
-        className="h-5 w-14 rounded-md border border-primary/30 bg-background/70 px-1 text-center font-mono text-[11px] leading-none text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="os-field h-7 w-16 px-1 text-center font-mono text-[11px] leading-none"
         value={value ?? ""}
         placeholder={name === "max_threshold" ? "max" : undefined}
         onClick={(event) => event.stopPropagation()}
@@ -410,7 +411,7 @@ export function PlaygroundForgePanel({
                     {gate && (
                       <span
                         className={cn(
-                          "rounded-full px-1.5 text-[9px] uppercase tracking-[0.12em]",
+                          "rounded-[4px] px-1.5 text-[9px] uppercase tracking-[0.12em]",
                           selected
                             ? "bg-primary-foreground/20"
                             : "bg-primary/20",
@@ -443,25 +444,18 @@ export function PlaygroundForgePanel({
           </Step>
           {showCode && (
             <section className="px-5 py-5">
-              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Code language">
+              <Select
+                aria-label="Code language"
+                className="w-44"
+                value={lang}
+                onChange={(event) => setLang(event.target.value as ForgeLang)}
+              >
                 {FORGE_LANGS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={lang === item.id}
-                    className={cn(
-                      "rounded-full border px-2.5 py-1 text-[11px]",
-                      lang === item.id
-                        ? "border-primary bg-primary/15 text-primary"
-                        : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
-                    )}
-                    onClick={() => setLang(item.id)}
-                  >
+                  <option key={item.id} value={item.id}>
                     {item.label}
-                  </button>
+                  </option>
                 ))}
-              </div>
+              </Select>
               <CopyToClipboard
                 className="mt-3"
                 text={code}

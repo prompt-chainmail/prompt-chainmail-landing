@@ -607,7 +607,7 @@ export const CSS = `
 .cm-box-title{margin:0;font-size:12.5px;font-weight:600;color:var(--muted)}
 .cm-prompt{display:flex;flex-direction:column;gap:6px}
 .cm-prompt-row{display:flex;gap:8px;align-items:stretch}
-.cm-prompt-input{flex:1;min-width:0;font-family:var(--cm-mono);font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.cm-prompt-input{flex:1;min-width:0;font-family:var(--cm-mono);font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;outline:none;transition:border-color .15s,box-shadow .15s}
 .cm-prompt-input:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
 .cm-prompt-row .cm-btn{min-width:84px}
 .cm-btn:disabled{opacity:.45;cursor:default}
@@ -616,16 +616,16 @@ export const CSS = `
 .cm-linkbtn{font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--accent-ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent-line);text-underline-offset:3px}
 .cm-prompt-hint.is-status{color:var(--accent-ink)}
 .cm-group{display:flex;flex-wrap:wrap;gap:8px}
-.cm-chip{font:inherit;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent-line);background:transparent;color:var(--accent-ink);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.cm-chip{font-family:var(--font-control, inherit);font-size:13px;padding:5px 10px;border-radius:6px;border:1px solid var(--accent-line);background:transparent;color:var(--accent-ink);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .cm-chip:hover{background:var(--accent-soft)}
-.cm-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(238,123,71,.35)}
+.cm-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .is-dark .cm-chip[aria-pressed="true"]{color:#1A0F0A}
 .cm-row2{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.cm-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel);padding:2px}
-.cm-seg button{font:inherit;font-size:13px;padding:5px 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
+.cm-seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);padding:2px}
+.cm-seg button{font-family:var(--font-control, inherit);font-size:13px;padding:5px 10px;border:0;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}
 .cm-seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .cm-seg-sm button{font-size:11.5px;padding:3px 8px}
-.cm-engine{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.cm-engine{display:flex;align-items:center;gap:10px;padding:4px 12px 4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 @media (max-width:639px){.cm-row2>.cm-engine{flex:1 1 100%}}
 .cm-switch{position:relative;width:40px;height:22px;flex:none;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .2s ease}
 .cm-switch-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease}
@@ -647,11 +647,11 @@ export const CSS = `
 .cm-engine.is-error em{color:var(--red)}
 @keyframes cm-pulse{50%{opacity:.3;transform:scale(.8)}}
 .cm-ms{margin-left:8px;font-size:10.5px;color:var(--muted);opacity:.85}
-.cm-transport{display:flex;align-items:center;gap:8px;flex:1 1 100%;min-width:0;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
-.cm-play{width:32px;height:32px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;padding:0}
+.cm-transport{display:flex;align-items:center;gap:8px;flex:1 1 100%;min-width:0;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.cm-play{width:28px;height:28px;flex:none;display:grid;place-items:center;border:0;border-radius:6px;background:var(--accent);color:#fff;cursor:pointer;padding:0}
 .cm-play svg{display:block;fill:currentColor}
 .is-dark .cm-play{color:#1A0F0A}
-.cm-btn{font:inherit;font-size:13.5px;font-weight:600;padding:7px 18px;border-radius:999px;border:0;background:var(--accent);color:#fff;cursor:pointer;min-width:82px}
+.cm-btn{font-family:var(--font-control, inherit);font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;border:0;background:var(--accent);color:#fff;cursor:pointer;min-width:72px}
 .is-dark .cm-btn{color:#1A0F0A}
 .cm-scrub{flex:1;min-width:80px;height:18px;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer}
 .cm-scrub::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%))}
@@ -660,7 +660,7 @@ export const CSS = `
 .cm-scrub::-moz-range-progress{height:4px;border-radius:999px;background:var(--accent)}
 .cm-scrub::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--panel)}
 .cm-speed{display:inline-flex;align-items:center;gap:2px;margin-left:2px;padding-left:8px;border-left:1px solid var(--line)}
-.cm-speed button{font:inherit;font-size:12px;font-variant-numeric:tabular-nums;padding:4px 8px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
+.cm-speed button{font-family:var(--font-control, inherit);font-size:12px;font-variant-numeric:tabular-nums;padding:4px 8px;border:0;border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}
 .cm-speed button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .cm-root button:focus-visible,.cm-scrub:focus-visible,.cm-prompt-input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cm-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
