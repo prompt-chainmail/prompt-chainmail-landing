@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import {
+  deltaTone,
   formatBytes,
   formatDelta,
   formatMetric,
@@ -48,11 +49,8 @@ function deltaFor(latest: ModelRelease, metric: keyof ModelRelease["metrics"]): 
 }
 
 function DeltaText({ delta, lowerIsBetter = false }: { delta: number; lowerIsBetter?: boolean }) {
-  const improved = lowerIsBetter ? delta < 0 : delta > 0;
-  const tone =
-    delta === 0 ? "text-muted-foreground" : improved ? "text-emerald-500" : "text-red-400";
   return (
-    <span className={`font-mono text-xs ${tone}`}>
+    <span className={`font-mono text-xs ${deltaTone(delta, lowerIsBetter)}`}>
       {formatDelta(delta)} vs {previousRelease?.version ?? "—"}
     </span>
   );
@@ -274,8 +272,7 @@ function languageRows(): LanguageRow[] {
 }
 
 function recallDeltaTone(delta: number | undefined): string {
-  if (delta === undefined || delta === 0) return "text-muted-foreground";
-  return delta > 0 ? "text-emerald-500" : "text-red-400";
+  return deltaTone(delta);
 }
 
 function languageScale(rows: LanguageRow[]): { min: number; max: number; ticks: number[] } {
