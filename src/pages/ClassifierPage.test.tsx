@@ -30,9 +30,9 @@ describe("ClassifierPage", () => {
         /This model powers the sharper attack checks like role swaps/,
       ),
     ).toBeDefined();
-    expect(screen.getByText(/Latest release · 2026.11.30/)).toBeDefined();
+    expect(screen.getByText(/Latest release · 2026.12.29/)).toBeDefined();
     // The headline numbers count up from zero on mount.
-    const f1Values = await screen.findAllByText("0.9801", {}, { timeout: 3000 });
+    const f1Values = await screen.findAllByText("0.9759", {}, { timeout: 3000 });
     expect(f1Values.length).toBeGreaterThan(0);
   });
 
@@ -43,7 +43,7 @@ describe("ClassifierPage", () => {
     const chart = screen.getByRole("img", { name: "Recall by language" });
     expect(chart.querySelector("rect")).not.toBeNull();
     await userEvent.hover(chart.querySelector("rect")!);
-    expect(screen.getByRole("tooltip").textContent).toContain("94.1%");
+    expect(screen.getByRole("tooltip").textContent).toContain("94.6%");
 
     expect(screen.getAllByText("English").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Ukrainian").length).toBeGreaterThan(0);
@@ -51,13 +51,13 @@ describe("ClassifierPage", () => {
     expect(screen.getByText("Languages")).toBeDefined();
     expect(screen.getByText("14")).toBeDefined();
     expect(
-      screen.getByText(/A taller bar is higher recall\. The scale runs from 60\.0% to 100\.0%/),
+      screen.getByText(/A taller bar is higher recall\. The scale runs from 80\.0% to 100\.0%/),
     ).toBeDefined();
     expect(screen.queryByText(/The solid bar is/)).toBeNull();
 
     await userEvent.selectOptions(recall, "table");
-    expect(screen.getAllByText("+16.01 pp").length).toBeGreaterThan(0);
-    expect(screen.getByText(/Change is percentage points versus 2026.09.08/)).toBeDefined();
+    expect(screen.getAllByText("−7.36 pp").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Change is percentage points versus 2026.11.30/)).toBeDefined();
 
     expect(screen.getByText("instruction_override")).toBeDefined();
     expect(screen.getAllByText("0.95").length).toBeGreaterThan(0);
@@ -67,10 +67,10 @@ describe("ClassifierPage", () => {
     renderPage();
     const metric = screen.getByRole("combobox", { name: "Metric" });
     await userEvent.selectOptions(metric, "attack_recall");
-    expect(screen.getAllByText("0.9635").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("0.9566").length).toBeGreaterThan(0);
 
     await userEvent.selectOptions(metric, "benign_false_positive_rate");
-    expect(screen.getAllByText("0.46%").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("0.68%").length).toBeGreaterThan(0);
     expect(screen.getByText(/Lower is better/)).toBeDefined();
   });
 
