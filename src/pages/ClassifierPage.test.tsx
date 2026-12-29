@@ -34,6 +34,25 @@ describe("ClassifierPage", () => {
     // The headline numbers count up from zero on mount.
     const f1Values = await screen.findAllByText("0.9759", {}, { timeout: 3000 });
     expect(f1Values.length).toBeGreaterThan(0);
+
+    expect(screen.getByText("−0.43 pp vs 2026.11.30").className).toContain(
+      "text-muted-foreground",
+    );
+    expect(screen.getByText("−0.14 pp vs 2026.11.30").className).toContain(
+      "text-muted-foreground",
+    );
+    expect(screen.getByText("−0.69 pp vs 2026.11.30").className).toContain(
+      "text-muted-foreground",
+    );
+    expect(screen.getByText("+0.22 pp vs 2026.11.30").className).toContain(
+      "text-muted-foreground",
+    );
+    expect(screen.getByText("−0.64 pp vs 2026.11.30").className).toContain(
+      "text-muted-foreground",
+    );
+    expect(screen.getByText("−1.60 pp vs 2026.11.30").className).toContain(
+      "text-red-400",
+    );
   });
 
   it("shows language recall and per-label thresholds", async () => {
@@ -56,7 +75,15 @@ describe("ClassifierPage", () => {
     expect(screen.queryByText(/The solid bar is/)).toBeNull();
 
     await userEvent.selectOptions(recall, "table");
-    expect(screen.getAllByText("−7.36 pp").length).toBeGreaterThan(0);
+    const russianDrop = screen.getAllByText("−7.36 pp");
+    expect(russianDrop.length).toBeGreaterThan(0);
+    expect(russianDrop[0]?.className).toContain("text-red-400");
+    const arabicGain = screen.getAllByText("+0.51 pp");
+    expect(arabicGain.length).toBeGreaterThan(0);
+    expect(arabicGain[0]?.className).toContain("text-muted-foreground");
+    const portugueseGain = screen.getAllByText("+0.98 pp");
+    expect(portugueseGain.length).toBeGreaterThan(0);
+    expect(portugueseGain[0]?.className).toContain("text-muted-foreground");
     expect(screen.getByText(/Change is percentage points versus 2026.11.30/)).toBeDefined();
 
     expect(screen.getByText("instruction_override")).toBeDefined();

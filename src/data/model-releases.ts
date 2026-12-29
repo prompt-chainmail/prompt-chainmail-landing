@@ -99,3 +99,14 @@ export function formatDelta(delta: number): string {
   const sign = delta > 0 ? "+" : delta < 0 ? "−" : "±";
   return `${sign}${Math.abs(delta * 100).toFixed(2)} pp`;
 }
+
+/** Moves smaller than 1.00 percentage point are treated as stable. */
+export const DELTA_NOISE_BAND = 0.01;
+
+export function deltaTone(delta: number | undefined, lowerIsBetter = false): string {
+  if (delta === undefined || Math.abs(delta) < DELTA_NOISE_BAND) {
+    return "text-muted-foreground";
+  }
+  const improved = lowerIsBetter ? delta < 0 : delta > 0;
+  return improved ? "text-emerald-500" : "text-red-400";
+}
