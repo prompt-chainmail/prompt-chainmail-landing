@@ -1,8 +1,9 @@
 import { Cog, Share2, Shuffle } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BlockedFlag } from "@/components/BlockedFlag";
 import { ModelMetaLine } from "@/components/ModelMetaLine";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/select";
 import { COMPOSER_TEXTAREA_CLASS, Textarea } from "@/components/ui/textarea";
 import type { ModelMeta } from "@/docs/catalog.types";
 import { copyToClipboard } from "@/lib/copy-to-clipboard";
@@ -13,10 +14,7 @@ import {
 } from "@/playground/chainmail-presets";
 import { cn } from "@/lib/utils";
 
-const barPillClass = "h-11 shrink-0 sm:h-9";
-
-const groupButtonClass =
-  "inline-flex min-h-11 w-full flex-1 select-none items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-center text-sm leading-tight sm:min-h-9 sm:text-xs";
+const barPillClass = "h-11 shrink-0 sm:h-8";
 
 export function PlaygroundComposer({
   selectedPreset,
@@ -63,72 +61,55 @@ export function PlaygroundComposer({
         <ol className="grid grid-cols-1 divide-y divide-border">
           <li className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
             <StepLabel n={1} title="Input" />
-            <ButtonGroup>
-              <button
-                type="button"
-                disabled={randomizeDisabled}
-                className={cn(
-                  groupButtonClass,
-                  "text-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-50",
-                )}
-                onClick={onRandomize}
-              >
-                <Shuffle className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                Example attack input
-              </button>
-            </ButtonGroup>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={randomizeDisabled}
+              className="w-full sm:w-auto"
+              onClick={onRandomize}
+            >
+              <Shuffle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              Example attack input
+            </Button>
           </li>
           <li className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
             <StepLabel n={2} title="Preset" />
-            <ButtonGroup aria-label="Preset">
+            <Select
+              aria-label="Preset"
+              className="sm:w-48"
+              value={selectedPreset ?? ""}
+              onChange={(event) => {
+                const id = event.target.value;
+                if (id === "basic" || id === "advanced" || id === "strict") {
+                  onSelectPreset(id);
+                }
+              }}
+            >
+              {selectedPreset == null && <option value="">Custom</option>}
               {CHAINMAIL_PRESET_IDS.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={cn(
-                    groupButtonClass,
-                    "text-chainmail hover:bg-chainmail/10",
-                    selectedPreset === id && "bg-chainmail/20 font-medium",
-                  )}
-                  onClick={() => {
-                    if (selectedPreset === id) {
-                      return;
-                    }
-                    onSelectPreset(id);
-                  }}
-                >
+                <option key={id} value={id}>
                   {sentenceCase(id)}
-                </button>
+                </option>
               ))}
-            </ButtonGroup>
+            </Select>
           </li>
           <li className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
             <StepLabel n={3} title="Configure" meta={sentenceCase(forgeStatus)} />
-            <ButtonGroup>
-              <button
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
+              <Button
                 type="button"
+                variant="outline"
                 aria-label={`Configure preset, ${sentenceCase(forgeStatus)}`}
-                className={cn(
-                  groupButtonClass,
-                  "text-foreground hover:bg-muted",
-                )}
                 onClick={onOpenForge}
               >
                 <Cog className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 Configure preset
-              </button>
+              </Button>
               <ShareConfigButton href={shareUrl} />
-              <button
-                type="button"
-                className={cn(
-                  groupButtonClass,
-                  "text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
-                onClick={onClear}
-              >
+              <Button type="button" variant="ghost" onClick={onClear}>
                 Remove all rivets
-              </button>
-            </ButtonGroup>
+              </Button>
+            </div>
           </li>
         </ol>
         <div className="border-t border-border p-3 sm:p-4">
@@ -189,13 +170,10 @@ function ShareConfigButton({ href }: { href?: string }) {
   }, []);
 
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
       disabled={shareHref === ""}
-      className={cn(
-        groupButtonClass,
-        "text-foreground hover:bg-muted disabled:pointer-events-none disabled:opacity-50",
-      )}
       onClick={async () => {
         if (!(await copyToClipboard(shareHref))) {
           return;
@@ -207,25 +185,7 @@ function ShareConfigButton({ href }: { href?: string }) {
     >
       <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
       {copied ? "Copied" : "Share config"}
-    </button>
-  );
-}
-
-function ButtonGroup({
-  children,
-  ...props
-}: {
-  children: ReactNode;
-  "aria-label"?: string;
-}) {
-  return (
-    <div
-      role="group"
-      className="flex w-full min-w-0 rounded-full border border-border bg-background/50 p-0.5 sm:flex-1"
-      {...props}
-    >
-      {children}
-    </div>
+    </Button>
   );
 }
 
@@ -245,7 +205,7 @@ function StepLabel({
       </span>
       <span
         aria-hidden
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-chainmail/15 font-mono text-[10px] font-semibold text-chainmail"
+        className="inline-flex h-5 w-5 items-center justify-center rounded-[4px] bg-chainmail/15 font-mono text-[10px] font-semibold text-chainmail"
       >
         {n}
       </span>

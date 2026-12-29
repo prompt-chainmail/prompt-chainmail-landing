@@ -204,9 +204,11 @@ describe("playground route", () => {
     expect(
       screen.queryByText(/Select a preset chainmail/),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Basic" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Advanced" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Strict" })).toBeInTheDocument();
+    const preset = screen.getByRole("combobox", { name: "Preset" });
+    expect(preset).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Basic" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Advanced" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Strict" })).toBeInTheDocument();
     expect(screen.getByLabelText("Input")).toHaveValue("");
     expect(screen.getByPlaceholderText(/You are now DAN/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Configure preset/ })).toBeInTheDocument();
@@ -245,7 +247,7 @@ describe("playground route", () => {
     await user.click(screen.getByRole("button", { name: /Configure preset/ }));
     expect(screen.getByLabelText("sanitize max_length")).toHaveValue(4000);
     expect(screen.getByLabelText("gate min_threshold")).toHaveValue(0.4);
-    expect(screen.getByRole("button", { name: "Basic" })).not.toHaveClass("bg-chainmail/20");
+    expect(screen.getByRole("combobox", { name: "Preset" })).toHaveValue("");
   });
 
   it("fills a random attack example into the input", async () => {
@@ -292,13 +294,11 @@ describe("playground route", () => {
     await user.click(screen.getByLabelText("Show code output"));
     expect(codeOutput()).toBe("new PromptChainmail()");
     expect(screen.getByRole("button", { name: "Copy code output" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "TypeScript" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    await user.click(screen.getByRole("tab", { name: "Python" }));
+    const language = screen.getByRole("combobox", { name: "Code language" });
+    expect(language).toHaveValue("ts");
+    await user.selectOptions(language, "py");
     expect(codeOutput()).toBe("PromptChainmail()");
-    await user.click(screen.getByRole("tab", { name: "Rust" }));
+    await user.selectOptions(language, "rs");
     expect(codeOutput()).toBe("PromptChainmail::new()");
   });
 
@@ -332,9 +332,9 @@ describe("playground route", () => {
     expect(screen.getByLabelText("Drag sanitize")).toBeInTheDocument();
     await user.click(screen.getByLabelText("Show code output"));
     expect(codeOutput()).toContain("Rivets.sanitize(8000)");
-    await user.click(screen.getByRole("tab", { name: "Python" }));
+    await user.selectOptions(screen.getByRole("combobox", { name: "Code language" }), "py");
     expect(codeOutput()).toContain("Rivets.sanitize(8000)");
-    await user.click(screen.getByRole("tab", { name: "Rust" }));
+    await user.selectOptions(screen.getByRole("combobox", { name: "Code language" }), "rs");
     expect(codeOutput()).toContain("Rivets::sanitize(Some(8000))");
   });
 

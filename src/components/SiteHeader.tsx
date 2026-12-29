@@ -48,7 +48,7 @@ function GithubMenu() {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 min-w-36 rounded-xl border border-border bg-background p-1 shadow-sm"
+          className="absolute right-0 z-50 mt-1 min-w-36 rounded-[8px] border border-border bg-background p-1 shadow-md"
         >
           {GITHUB_REPOS.map((repo) => (
             <a
@@ -57,7 +57,7 @@ function GithubMenu() {
               href={repo.href}
               target="_blank"
               rel="noreferrer"
-              className="block rounded-lg px-3 py-2 text-sm hover:bg-muted"
+              className="block rounded-[5px] px-3 py-1.5 font-[family-name:var(--font-control)] text-[13px] hover:bg-muted"
               onClick={() => setOpen(false)}
             >
               {repo.label}
