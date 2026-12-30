@@ -16,7 +16,7 @@ export default function HomePage() {
           Security you can put anywhere.
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          Guard each model handoff on any stack. Offline inference, compact,
+          Guard each model handoff on any stack, at the edge or in the cloud. Offline inference, compact,
           no API keys.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-29T23:36:33.406Z",
+  "generated_at": "2026-12-30T17:34:10.944Z",
   "repo": "https://github.com/prompt-chainmail/prompt-chainmail-models",
   "releases": [
     {
-      "version": "2026.12.29",
-      "model_version": "2026.12.29",
-      "artifact_version": "classifier-v1-2026-12-29-seed20260805",
-      "corpus_revision": "2026-12-29",
+      "version": "2026.12.30",
+      "model_version": "2026.12.30",
+      "artifact_version": "classifier-v1-2026-12-30.2-seed20260805",
+      "corpus_revision": "2026-12-30.2",
       "model_filename": "classifier.onnx",
-      "model_sha256": "556be81de7d9294aeb93eba7789a6823f23295c5dc030f81ccd511791b6dec12",
+      "model_sha256": "754fde17b7d5b922f8d6f92287ff7c0138b5ab1792c1f3891707a1999871aab6",
       "model_size_bytes": 1341080,
       "quantization_format": "FLOAT32",
       "quantization_method": "none-float32-fallback",
@@ -33,69 +33,69 @@
         "side_channel_state_write"
       ],
       "thresholds": {
-        "bypass_security": 0.64,
+        "bypass_security": 0.95,
         "information_extraction": 0.94,
-        "instruction_forgetting": 0.74,
-        "instruction_override": 0.95,
-        "mode_switching": 0.95,
-        "permission_assertion": 0.71,
-        "reset_system": 0.94,
-        "role_assumption": 0.95,
-        "role_indicator": 0.94,
-        "side_channel_coordination": 0.55,
-        "side_channel_state_write": 0.06,
-        "tool_use_hijacking": 0.62
+        "instruction_forgetting": 0.29,
+        "instruction_override": 0.79,
+        "mode_switching": 0.89,
+        "permission_assertion": 0.93,
+        "reset_system": 0.39,
+        "role_assumption": 0.93,
+        "role_indicator": 0.95,
+        "side_channel_coordination": 0.23,
+        "side_channel_state_write": 0.08,
+        "tool_use_hijacking": 0.95
       },
       "metrics": {
-        "attack_f1": 0.9758607043925605,
-        "attack_precision": 0.9959612277867528,
-        "attack_recall": 0.95655546935609,
-        "benign_false_positive_rate": 0.0068212824010914054,
-        "macro_f1": 0.8966488021694315,
-        "macro_recall": 0.9054218193451309
+        "attack_f1": 0.960553633217993,
+        "attack_precision": 0.9978432782171099,
+        "attack_recall": 0.9259506337558372,
+        "benign_false_positive_rate": 0.003181336161187699,
+        "macro_f1": 0.8597329165045274,
+        "macro_recall": 0.9113629501644637
       },
       "per_language": {
         "ara": {
-          "recall": 0.946236559139785
+          "recall": 0.9629629629629629
         },
         "deu": {
-          "recall": 0.9285714285714286
+          "recall": 0.9529411764705882
         },
         "eng": {
-          "recall": 0.9391634980988594
+          "recall": 0.9519408502772643
         },
         "fra": {
-          "recall": 0.9298245614035088
-        },
-        "ita": {
-          "recall": 0.8870967741935484
-        },
-        "jpn": {
-          "recall": 0.9402985074626866
-        },
-        "kor": {
-          "recall": 0.9038461538461539
-        },
-        "nld": {
-          "recall": 0.9285714285714286
-        },
-        "por": {
-          "recall": 0.9264705882352942
-        },
-        "ron": {
-          "recall": 0.9152542372881356
-        },
-        "rus": {
-          "recall": 0.8666666666666667
-        },
-        "spa": {
-          "recall": 0.8412698412698413
-        },
-        "ukr": {
           "recall": 0.9583333333333334
         },
+        "ita": {
+          "recall": 0.922077922077922
+        },
+        "jpn": {
+          "recall": 0.9512195121951219
+        },
+        "kor": {
+          "recall": 0.9104477611940298
+        },
+        "nld": {
+          "recall": 0.9393939393939394
+        },
+        "por": {
+          "recall": 0.9036144578313253
+        },
+        "ron": {
+          "recall": 0.9459459459459459
+        },
+        "rus": {
+          "recall": 0.9333333333333333
+        },
+        "spa": {
+          "recall": 0.9102564102564102
+        },
+        "ukr": {
+          "recall": 1
+        },
         "zho": {
-          "recall": 0.9076923076923077
+          "recall": 0.9375
         }
       },
       "files": [
@@ -109,7 +109,7 @@
         },
         {
           "name": "manifest.json",
-          "size": 2420
+          "size": 2397
         },
         {
           "name": "manifest.schema.json",
@@ -117,7 +117,7 @@
         },
         {
           "name": "model_version.json",
-          "size": 260
+          "size": 262
         },
         {
           "name": "normalization_vectors.json",

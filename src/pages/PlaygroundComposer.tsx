@@ -69,7 +69,7 @@ export function PlaygroundComposer({
               onClick={onRandomize}
             >
               <Shuffle className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              Example attack input
+              Populate with an example
             </Button>
           </li>
           <li className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">

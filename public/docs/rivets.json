@@ -1,11 +1,11 @@
 {
   "package": "@prompt-chainmail/prompt-chainmail",
   "jsr": "https://jsr.io/@prompt-chainmail/prompt-chainmail",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "model": {
-    "version": "2026.12.29",
-    "sha256": "556be81de7d9294aeb93eba7789a6823f23295c5dc030f81ccd511791b6dec12",
-    "href": "https://github.com/prompt-chainmail/prompt-chainmail-models/tree/main/models/2026.12.29"
+    "version": "2026.12.30",
+    "sha256": "754fde17b7d5b922f8d6f92287ff7c0138b5ab1792c1f3891707a1999871aab6",
+    "href": "https://github.com/prompt-chainmail/prompt-chainmail-models/tree/main/models/2026.12.30"
   },
   "rivets": [
     {

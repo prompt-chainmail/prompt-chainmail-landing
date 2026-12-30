@@ -213,7 +213,7 @@ describe("playground route", () => {
     expect(screen.getByPlaceholderText(/You are now DAN/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Configure preset/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Share config" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Example attack input" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Populate with an example" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Remove all rivets" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Analyse|Download engine/ })).toBeDisabled();
     expect(screen.queryByText(/Model classifier version/)).not.toBeInTheDocument();
@@ -253,7 +253,7 @@ describe("playground route", () => {
   it("fills a random attack example into the input", async () => {
     const user = userEvent.setup();
     renderPath("/playground");
-    const randomize = await screen.findByRole("button", { name: "Example attack input" });
+    const randomize = await screen.findByRole("button", { name: "Populate with an example" });
     await waitFor(() => expect(randomize).toBeEnabled());
     await user.click(randomize);
     expect(screen.getByLabelText("Input")).toHaveValue(

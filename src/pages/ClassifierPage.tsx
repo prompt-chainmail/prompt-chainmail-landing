@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router";
+import { Info } from "lucide-react";
 import { GlassPanel } from "@/components/GlassPanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   deltaTone,
   formatBytes,
@@ -56,6 +58,24 @@ function DeltaText({ delta, lowerIsBetter = false }: { delta: number; lowerIsBet
   );
 }
 
+function MetricHint({ label, lowerIsBetter }: { label: string; lowerIsBetter?: boolean }) {
+  const text = lowerIsBetter ? "Lower is better." : "Higher is better.";
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          className="inline-flex text-muted-foreground hover:text-foreground"
+          aria-label={`${label}: ${text}`}
+        >
+          <Info className="h-3.5 w-3.5" aria-hidden />
+        </button>
+      </TooltipTrigger>
+      <TooltipContent>{text}</TooltipContent>
+    </Tooltip>
+  );
+}
+
 function MetricCard({
   label,
   value,
@@ -72,7 +92,10 @@ function MetricCard({
   const animated = useCountUp(value);
   return (
     <div className="metric-card rounded-xl p-4">
-      <div className="text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
+      <div className="flex items-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+        <span>{label}</span>
+        <MetricHint label={label} lowerIsBetter={lowerIsBetter} />
+      </div>
       <div className="mt-2 font-mono text-2xl font-semibold tabular-nums">{format(animated)}</div>
       <div className="mt-1">{delta === undefined ? null : <DeltaText delta={delta} lowerIsBetter={lowerIsBetter} />}</div>
     </div>

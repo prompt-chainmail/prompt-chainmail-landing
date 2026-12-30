@@ -80,12 +80,21 @@ body {
 }
 
 .os-select {
-  appearance: auto;
+  appearance: none;
+  -webkit-appearance: none;
   min-width: 8.5rem;
-  padding: 0 4px 0 6px;
+  padding: 0 2rem 0 0.625rem;
   border: 1px solid var(--input);
   border-radius: var(--control-radius);
-  background: var(--background);
+  background-color: var(--background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' stroke='%236b625c' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 12px 12px;
+}
+
+.dark .os-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25 6 7.75 9.5 4.25' stroke='%23b6aaa2' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .os-field {
@@ -94,6 +103,10 @@ body {
   border-radius: var(--control-radius);
   background: var(--background);
   padding: 0 8px;
+}
+
+textarea.os-field {
+  padding: 12px;
 }
 
 .os-field:focus-visible,
