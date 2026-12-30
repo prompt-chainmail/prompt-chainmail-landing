@@ -1,0 +1,1 @@
+import{t as e}from"./utils-DxeWUnxU.js";import{t}from"./jsx-runtime-CF3Ljf35.js";var n=t();function r({className:t,...r}){return(0,n.jsx)(`select`,{className:e(`os-select h-10 w-full min-w-0 sm:h-8`,t),...r})}export{r as t};
