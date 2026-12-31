@@ -1,13 +1,8 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
-
-type Theme = "light" | "dark";
-
-const ThemeContext = createContext<{
-  theme: Theme;
-  toggle: () => void;
-} | null>(null);
+import { ThemeContext } from "./theme-context";
+import type { Theme } from "./theme-context";
 
 function readTheme(): Theme {
   if (typeof window === "undefined") {
@@ -53,12 +48,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       <TooltipProvider>{children}</TooltipProvider>
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) {
-    throw new Error("useTheme outside ThemeProvider");
-  }
-  return ctx;
 }

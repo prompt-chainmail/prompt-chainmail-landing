@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "../theme/theme-provider";
 import { SiteHeader } from "../components/SiteHeader";
-import { useThemeMode } from "../components/ChainmailFlow/components/theme";
+import { useThemeMode } from "../components/ChainmailFlow/components/theme-context";
 import { MemoryRouter } from "react-router";
 
 const originalMatchMedia = window.matchMedia;

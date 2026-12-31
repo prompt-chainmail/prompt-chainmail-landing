@@ -1,35 +1,7 @@
 // @ts-nocheck
-import { createContext, useContext, useEffect, useState } from "react";
-import { K, THEMES, faces, iso, P } from "../ChainmailFlow.utils";
-
-export const ThemeCtx = createContext(THEMES.light);
-
-export function useThemeMode(theme) {
-  const read = () => {
-    if (typeof document === "undefined") return "light";
-    for (const el of [document.documentElement, document.body]) {
-      if (!el) continue;
-      const dt = el.getAttribute("data-theme") || el.getAttribute("data-mode");
-      if (dt === "dark" || dt === "light") return dt;
-      if (el.classList.contains("dark")) return "dark";
-      if (el.classList.contains("light")) return "light";
-    }
-    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  };
-  const [mode, setMode] = useState(() => (theme === "light" || theme === "dark" ? theme : read()));
-  useEffect(() => {
-    if (theme === "light" || theme === "dark") { setMode(theme); return undefined; }
-    const update = () => setMode(read());
-    update();
-    const mo = new MutationObserver(update);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "data-mode"] });
-    if (document.body) mo.observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "data-mode"] });
-    const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
-    mq?.addEventListener?.("change", update);
-    return () => { mo.disconnect(); mq?.removeEventListener?.("change", update); };
-  }, [theme]);
-  return mode;
-}
+import { useContext } from "react";
+import { K, faces, iso, P } from "../ChainmailFlow.utils";
+import { ThemeCtx } from "./theme-context";
 
 export function Box({ x, y, z = 0, w, d, h, c, hl = false, opacity = 1 }) {
   const COL = useContext(ThemeCtx);

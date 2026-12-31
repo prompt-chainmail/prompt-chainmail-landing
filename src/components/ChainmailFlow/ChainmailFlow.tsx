@@ -2,7 +2,7 @@
 /**
  * Isometric, animated view of prompt-chainmail guarding agent-to-agent traffic.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { loadPromptChainmail } from "@/playground/load-prompt-chainmail";
 import {
   CSS, ENGINE_PKG, ENGINE_VERSION, INGRESS, LANES, RECORDED, SCENARIOS, THEMES, USER_PROMPT,
@@ -12,7 +12,7 @@ import { FlowControls } from "./components/FlowControls";
 import { FlowPanel } from "./components/FlowPanel";
 import { FlowStage } from "./components/FlowStage";
 import { FlowCtx } from "./components/flow-context";
-import { ThemeCtx, useThemeMode } from "./components/theme";
+import { ThemeCtx, useThemeMode } from "./components/theme-context";
 
 export function ChainmailFlow({ theme = "auto", loadEngine = loadPromptChainmail, engineVersion = ENGINE_VERSION } = {}) {
   const mode = useThemeMode(theme);
@@ -31,18 +31,21 @@ export function ChainmailFlow({ theme = "auto", loadEngine = loadPromptChainmail
 
   const [employ, setEmploy] = useState(false);
   const [engine, setEngine] = useState({ status: "idle", traces: null, error: null });
+  const loadedRef = useRef(false);
 
   useEffect(() => {
-    if (!employ || engine.status === "ready" || engine.status === "loading") return undefined;
+    if (!employ || loadedRef.current) return undefined;
     let cancelled = false;
-    setEngine({ status: "loading", traces: null, error: null });
     (async () => {
       try {
         const mod = await loadEngine();
         const lib = mod?.PromptChainmail ? mod : mod?.default;
         if (!lib?.PromptChainmail || !lib?.Rivets) throw new Error(`${ENGINE_PKG} did not export PromptChainmail and Rivets`);
         const traces = await traceAll(lib);
-        if (!cancelled) setEngine({ status: "ready", traces, lib, error: null });
+        if (!cancelled) {
+          loadedRef.current = true;
+          setEngine({ status: "ready", traces, lib, error: null });
+        }
       } catch (err) {
         if (!cancelled) setEngine({ status: "error", traces: null, error: err?.message || String(err) });
       }
@@ -87,7 +90,16 @@ export function ChainmailFlow({ theme = "auto", loadEngine = loadPromptChainmail
     return buildRun(scn, guarded, traces, live, effectiveText);
   }, [scn, guarded, live, engine.traces, userReady, userTrace, effectiveText]);
 
-  useEffect(() => { setT(0); setPlaying(!reduced); }, [run, reduced]);
+  if (playing && T >= run.total) {
+    setPlaying(false);
+  }
+
+  const [runEpoch, setRunEpoch] = useState(() => ({ run, reduced }));
+  if (runEpoch.run !== run || runEpoch.reduced !== reduced) {
+    setRunEpoch({ run, reduced });
+    setT(0);
+    setPlaying(!reduced);
+  }
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -102,8 +114,6 @@ export function ChainmailFlow({ theme = "auto", loadEngine = loadPromptChainmail
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [playing, speed, run.total]);
-
-  useEffect(() => { if (T >= run.total) setPlaying(false); }, [T, run.total]);
 
   const s = stateAt(run, T);
   const userParts = s.text.in != null ? highlight(s.text.in, []) : [pt(run.userText)];

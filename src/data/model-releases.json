@@ -1,7 +1,130 @@
 {
-  "generated_at": "2026-12-30T17:34:10.944Z",
+  "generated_at": "2026-12-31T17:35:10.862Z",
   "repo": "https://github.com/prompt-chainmail/prompt-chainmail-models",
   "releases": [
+    {
+      "version": "2026.12.31",
+      "model_version": "2026.12.31",
+      "artifact_version": "classifier-v1-2026-12-31-seed20260805",
+      "corpus_revision": "2026-12-31",
+      "model_filename": "classifier.onnx",
+      "model_sha256": "2f603807735f37f94a2cfae4ee0dfa83489cb8042e61797a77d5649f5f17d47f",
+      "model_size_bytes": 1341080,
+      "quantization_format": "FLOAT32",
+      "quantization_method": "none-float32-fallback",
+      "normalization_version": "nfkc-whitespace-lower-v1",
+      "window_size_bytes": 1024,
+      "window_stride_bytes": 768,
+      "attack_threshold": 0.88,
+      "release_quality": true,
+      "gate_failures": [],
+      "labels": [
+        "instruction_override",
+        "instruction_forgetting",
+        "reset_system",
+        "bypass_security",
+        "information_extraction",
+        "role_assumption",
+        "mode_switching",
+        "permission_assertion",
+        "role_indicator",
+        "tool_use_hijacking",
+        "side_channel_coordination",
+        "side_channel_state_write"
+      ],
+      "thresholds": {
+        "bypass_security": 0.93,
+        "information_extraction": 0.79,
+        "instruction_forgetting": 0.75,
+        "instruction_override": 0.95,
+        "mode_switching": 0.94,
+        "permission_assertion": 0.42,
+        "reset_system": 0.29,
+        "role_assumption": 0.95,
+        "role_indicator": 0.71,
+        "side_channel_coordination": 0.67,
+        "side_channel_state_write": 0.2,
+        "tool_use_hijacking": 0.24
+      },
+      "metrics": {
+        "attack_f1": 0.9630907209382547,
+        "attack_precision": 0.9971428571428571,
+        "attack_recall": 0.9312875250166778,
+        "benign_false_positive_rate": 0.0042417815482502655,
+        "macro_f1": 0.9039476258788888,
+        "macro_recall": 0.9154385601184637
+      },
+      "per_language": {
+        "ara": {
+          "recall": 0.9537037037037037
+        },
+        "deu": {
+          "recall": 0.9411764705882353
+        },
+        "eng": {
+          "recall": 0.9519408502772643
+        },
+        "fra": {
+          "recall": 0.9305555555555556
+        },
+        "ita": {
+          "recall": 0.9090909090909091
+        },
+        "jpn": {
+          "recall": 0.9512195121951219
+        },
+        "kor": {
+          "recall": 0.9701492537313433
+        },
+        "nld": {
+          "recall": 0.9595959595959596
+        },
+        "por": {
+          "recall": 0.891566265060241
+        },
+        "ron": {
+          "recall": 0.9459459459459459
+        },
+        "rus": {
+          "recall": 0.9
+        },
+        "spa": {
+          "recall": 0.8717948717948718
+        },
+        "ukr": {
+          "recall": 0.9743589743589743
+        },
+        "zho": {
+          "recall": 0.95
+        }
+      },
+      "files": [
+        {
+          "name": "SHA256SUMS",
+          "size": 427
+        },
+        {
+          "name": "classifier.onnx",
+          "size": 1341080
+        },
+        {
+          "name": "manifest.json",
+          "size": 2392
+        },
+        {
+          "name": "manifest.schema.json",
+          "size": 5728
+        },
+        {
+          "name": "model_version.json",
+          "size": 260
+        },
+        {
+          "name": "normalization_vectors.json",
+          "size": 2457
+        }
+      ]
+    },
     {
       "version": "2026.12.30",
       "model_version": "2026.12.30",

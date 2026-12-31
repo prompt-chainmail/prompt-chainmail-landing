@@ -1,14 +1,6 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { RivetEntry } from "@/docs/catalog.types";
 import {
   CLASSIFIER_RIVET_IDS,
   protectLabel,
@@ -16,30 +8,8 @@ import {
   runLabel,
   type EvaluatorStatus,
 } from "./evaluator-state";
+import { EvaluatorContext, type EvaluatorValue } from "./evaluator-context";
 import type { ProtectJson, ProtectResult } from "./protect-result";
-
-type EvaluatorValue = {
-  status: EvaluatorStatus;
-  error: string | null;
-  retry: () => void;
-  needsClassifier: (id: string) => boolean;
-  runDisabled: (rivet: RivetEntry, paramsValid: boolean) => boolean;
-  runChainDisabled: (forged: boolean, hasInput?: boolean) => boolean;
-  runLabel: string;
-  protectLabel: string;
-  protectPending: boolean;
-  run: (
-    rivet: RivetEntry,
-    input: string,
-    params: Record<string, unknown>,
-  ) => Promise<ProtectResult>;
-  runChain: (
-    chain: { rivet_id: string; params: Record<string, unknown> }[],
-    input: string,
-  ) => Promise<ProtectResult>;
-};
-
-const EvaluatorContext = createContext<EvaluatorValue | null>(null);
 
 type WorkerIn =
   | { type: "ready" }
@@ -58,7 +28,7 @@ export function PlaygroundEvaluatorProvider({
 }: {
   children: ReactNode;
 }) {
-  const [status, setStatus] = useState<EvaluatorStatus>("idle");
+  const [status, setStatus] = useState<EvaluatorStatus>("downloading");
   const [error, setError] = useState<string | null>(null);
   const [protectPending, setProtectPending] = useState(false);
   const workerRef = useRef<Worker | null>(null);
@@ -72,7 +42,6 @@ export function PlaygroundEvaluatorProvider({
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    setStatus("downloading");
     const worker = new Worker(new URL("./protect.worker.ts", import.meta.url), {
       type: "module",
     });
@@ -220,12 +189,4 @@ export function PlaygroundEvaluatorProvider({
       {children}
     </EvaluatorContext.Provider>
   );
-}
-
-export function usePlaygroundEvaluator() {
-  const ctx = useContext(EvaluatorContext);
-  if (!ctx) {
-    throw new Error("usePlaygroundEvaluator outside provider");
-  }
-  return ctx;
 }

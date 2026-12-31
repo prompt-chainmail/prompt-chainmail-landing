@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { Link } from "react-router";
 import { Info } from "lucide-react";
 import { GlassPanel } from "@/components/GlassPanel";
@@ -21,12 +21,15 @@ import {
 import { href, playgroundHref } from "@/router/paths";
 
 function useCountUp(target: number, duration = 900): number {
-  const [value, setValue] = useState(0);
+  const reduced = useMemo(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    [],
+  );
+  const [value, setValue] = useState(() => (reduced ? target : 0));
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setValue(target);
-      return;
-    }
+    if (reduced) return undefined;
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -39,8 +42,8 @@ function useCountUp(target: number, duration = 900): number {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [target, duration]);
-  return value;
+  }, [target, duration, reduced]);
+  return reduced ? target : value;
 }
 
 function deltaFor(latest: ModelRelease, metric: keyof ModelRelease["metrics"]): number | undefined {

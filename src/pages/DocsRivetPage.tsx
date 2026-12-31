@@ -1,5 +1,5 @@
 import { ArrowLeft, Info } from "lucide-react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { BlockedFlag } from "@/components/BlockedFlag";
@@ -12,7 +12,7 @@ import { COMPOSER_TEXTAREA_CLASS, Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { fetchCatalog } from "@/docs/fetch-catalog";
 import { href } from "@/router/paths";
-import { usePlaygroundEvaluator } from "@/playground/PlaygroundEvaluatorProvider";
+import { usePlaygroundEvaluator } from "@/playground/evaluator-context";
 import { CLASSIFIER_RIVET_IDS } from "@/playground/evaluator-state";
 import type { ProtectResult } from "@/playground/protect-result";
 import { isBlocked } from "@/playground/protect-result";
@@ -127,16 +127,15 @@ export default function DocsRivetPage() {
   >("idle");
   const [result, setResult] = useState<ProtectResult | null>(null);
 
-  useEffect(() => {
-    if (!rivet) {
-      return;
-    }
+  const [exampleFor, setExampleFor] = useState<RivetEntry | undefined>(undefined);
+  if (rivet && exampleFor !== rivet) {
+    setExampleFor(rivet);
     const nextExample = rivet.examples[0];
     setInput(nextExample?.input ?? "");
     setParamText(JSON.stringify(nextExample?.params ?? {}, null, 2));
     setKind(rivet.live ? "idle" : "offline");
     setResult(null);
-  }, [rivet, rivet_id]);
+  }
 
   const parsedParams = useMemo(() => {
     try {

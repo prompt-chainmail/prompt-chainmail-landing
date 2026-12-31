@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { GITHUB_REPOS } from "@/lib/github";
 import { href, navItems } from "@/router/paths";
-import { useTheme } from "@/theme/theme-provider";
+import { useTheme } from "@/theme/theme-context";
 
 function GithubMenu() {
   const [open, setOpen] = useState(false);
@@ -75,10 +75,12 @@ export function SiteHeader() {
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
+  const navKey = `${location.pathname}${location.search}`;
+  const [lastNavKey, setLastNavKey] = useState(navKey);
+  if (lastNavKey !== navKey) {
+    setLastNavKey(navKey);
     setMenuOpen(false);
-  }, [location.pathname, location.search]);
+  }
 
   useEffect(() => {
     if (!menuOpen) {

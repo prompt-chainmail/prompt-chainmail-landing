@@ -17,7 +17,11 @@ export function FlowStage() {
   const wrapRef = useRef(null);
   const [tip, setTip] = useState(null);
   const [pinned, setPinned] = useState(null);
-  useEffect(() => { setPinned(null); }, [run]);
+  const [pinnedRun, setPinnedRun] = useState(run);
+  if (pinnedRun !== run) {
+    setPinnedRun(run);
+    setPinned(null);
+  }
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") setPinned(null); };
     window.addEventListener("keydown", onKey);
@@ -509,13 +513,12 @@ export function FlowStage() {
           {card && (() => {
             const isPinned = !tip && !!pinned;
             const below = shown.y < 280;
-            const W = wrapRef.current?.clientWidth || 800;
             return (
               <div
                 className={`cm-card tone-${card.tone || "muted"}${isPinned ? " is-pinned" : ""}${below ? " is-below" : ""}`}
                 role={isPinned ? "dialog" : "tooltip"}
                 aria-label={card.title || card.kind}
-                style={{ left: Math.max(170, Math.min(shown.x, W - 170)), top: shown.y }}
+                style={{ left: `clamp(170px, ${shown.x}px, calc(100% - 170px))`, top: shown.y }}
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="cm-card-h">

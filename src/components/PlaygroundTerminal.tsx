@@ -5,7 +5,7 @@ import type { ProtectJson } from "@/playground/protect-result";
 
 type TerminalKind = "idle" | "live" | "stale" | "error" | "offline" | "cached";
 
-export function terminalOutput({
+function terminalOutput({
   kind,
   json,
   error,

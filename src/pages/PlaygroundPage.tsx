@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PlaygroundTerminal } from "@/components/PlaygroundTerminal";
@@ -30,7 +30,7 @@ import {
   type ForgeLink,
 } from "@/playground/forge-stack";
 import { CLASSIFIER_RIVET_IDS } from "@/playground/evaluator-state";
-import { usePlaygroundEvaluator } from "@/playground/PlaygroundEvaluatorProvider";
+import { usePlaygroundEvaluator } from "@/playground/evaluator-context";
 import type { ProtectResult } from "@/playground/protect-result";
 import { isBlocked } from "@/playground/protect-result";
 import { PlaygroundComposer } from "./PlaygroundComposer";
@@ -60,14 +60,14 @@ export default function PlaygroundPage() {
   const [showCode, setShowCode] = useState(false);
   const [forgeOpen, setForgeOpen] = useState(false);
 
-  useEffect(() => {
+  const searchKey = searchParams.toString();
+  const [syncedSearch, setSyncedSearch] = useState(searchKey);
+  if (syncedSearch !== searchKey) {
+    setSyncedSearch(searchKey);
     setInput(readSharedInput(searchParams) ?? "");
-  }, [searchParams]);
-
-  useEffect(() => {
     const next = stackFromSearch(searchParams);
     setStack((current) => (stacksMatch(current, next) ? current : next));
-  }, [searchParams]);
+  }
 
   const markStale = () => {
     if (kind === "live" || kind === "cached") {

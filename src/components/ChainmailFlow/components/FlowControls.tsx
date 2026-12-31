@@ -8,6 +8,7 @@ export function FlowControls() {
     scnId, setScnId, guarded, setGuarded, employ, setEmploy, engine, setEngine, engineVersion,
     playing, setPlaying, T, setT, run, speed, setSpeed,
   } = useFlow();
+  const loading = employ && engine.status === "idle";
   return (
       <div className="cm-controls">
         <section className="cm-box" aria-labelledby="cm-prompt-label">
@@ -84,7 +85,7 @@ export function FlowControls() {
               </span>
             </div>
           </div>
-          <div className={`cm-engine is-${employ ? engine.status : "off"}`}>
+          <div className={`cm-engine is-${employ ? (loading ? "loading" : engine.status) : "off"}`}>
             <button
               type="button"
               role="switch"
@@ -101,7 +102,7 @@ export function FlowControls() {
                 <i className="cm-dot" aria-hidden="true" />
                 prompt-chainmail <b>v{engineVersion}</b>
                 <em>
-                  {!employ ? "recorded" : engine.status === "loading" ? "loading classifier…" : engine.status === "ready" ? "live in browser" : engine.status === "error" ? "failed to load" : ""}
+                  {!employ ? "recorded" : loading ? "loading classifier…" : engine.status === "ready" ? "live in browser" : engine.status === "error" ? "failed to load" : ""}
                 </em>
               </span>
             </div>
